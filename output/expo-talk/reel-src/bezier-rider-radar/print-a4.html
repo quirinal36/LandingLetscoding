@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>베지에 라이더 · 미래역량 (A4 가로)</title>
+  <!-- 영상(index.html)의 마지막 상태를 가로 A4 한 장으로 옮긴 인쇄용 페이지. 같은 폴더의 export-a4-pdf.sh로 PDF를 만든다. -->
+  <link rel="stylesheet" href="assets/fonts/pretendard.css">
+  <style>
+    :root {
+      --cyan: #5ad8f8;
+      --ink: #f3f7ff;
+      --support: rgba(226, 236, 255, .74);
+      --grid: rgba(180, 205, 255, .2);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; background: #0d1121; font-family: "Pretendard Variable", sans-serif; }
+
+    #film {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: linear-gradient(#13172d, #0d1121);
+      color: var(--ink);
+    }
+
+    /* 게임 화면은 왼쪽에 두고, 위아래 가장자리를 바탕색으로 풀어 이음매를 없앤다 */
+    #play {
+      position: absolute;
+      left: 0;
+      top: 74px;
+      width: 1504px;
+      height: 932px;
+      -webkit-mask-image: linear-gradient(transparent, #000 48px, #000 calc(100% - 48px), transparent);
+      mask-image: linear-gradient(transparent, #000 48px, #000 calc(100% - 48px), transparent);
+    }
+
+    /* 오른쪽 25%(480px). 왼쪽 100px은 투명에서 검정으로 넘어가는 그라데이션 */
+    .panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 580px;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .74) 100px, rgba(0, 0, 0, .84));
+    }
+
+    .info {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 480px;
+      height: 100%;
+      padding: 76px 46px 54px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      word-break: keep-all;
+    }
+
+    .info p, .info h1, .info h2 { margin: 0; }
+
+    .kicker {
+      color: var(--cyan);
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+
+    .info h1 {
+      margin-top: 14px;
+      font-size: 72px;
+      line-height: 1.06;
+      font-weight: 860;
+      letter-spacing: -.05em;
+    }
+
+    .maker {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 28px;
+      font-weight: 640;
+      letter-spacing: -.03em;
+    }
+
+    .maker span {
+      padding: 4px 11px 5px;
+      border: 1.5px solid rgba(90, 216, 248, .55);
+      border-radius: 999px;
+      color: var(--cyan);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .rule { height: 2px; margin: 34px 0 30px; background: rgba(255, 255, 255, .16); transform-origin: left; }
+
+    .about {
+      color: var(--support);
+      font-size: 26px;
+      line-height: 1.5;
+      font-weight: 500;
+      letter-spacing: -.03em;
+    }
+
+    .about + .about { margin-top: 14px; }
+
+    .skills h2 {
+      font-size: 25px;
+      font-weight: 760;
+      letter-spacing: -.02em;
+      color: rgba(255, 255, 255, .9);
+    }
+
+    #radar { display: block; margin: 6px -24px 0; overflow: visible; }
+
+    #radar .ring { fill: none; stroke: var(--grid); stroke-width: 1.5; }
+    #radar .ring.outer { stroke: rgba(180, 205, 255, .34); }
+    #radar .axis { stroke: var(--grid); stroke-width: 1.5; }
+    #radar .shape { fill: rgba(90, 216, 248, .26); stroke: var(--cyan); stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgba(90, 216, 248, .7)); }
+    #radar .dot { fill: #ffd166; filter: drop-shadow(0 0 6px rgba(255, 209, 102, .9)); }
+    #radar .name { fill: rgba(255, 255, 255, .86); font-size: 21px; font-weight: 640; letter-spacing: -.03em; }
+    #radar .score { fill: var(--cyan); font-size: 28px; font-weight: 820; }
+
+    /* ── A4 가로 인쇄용 ── 1920×1357(√2 비율)로 그리고 297mm 폭에 맞춰 줄인다 */
+    @page { size: 297mm 210mm; margin: 0; }
+    html, body { width: 297mm; height: 210mm; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #film { height: 1357px; zoom: 0.584646; }
+    #play { top: 212px; }
+    .info { padding: 110px 46px 96px 44px; }
+    #radar { margin: 10px -46px 0 -44px; }
+  </style>
+</head>
+<body>
+  <main id="film">
+    <img id="play" src="assets/bezier-rider-still.png" alt="베지에 라이더 플레이 화면: 곡선 두 개로 만든 길과 회전 장애물, 오른쪽 끝의 깃발">
+
+    <div class="panel" aria-hidden="true"></div>
+    <section class="info">
+      <div>
+        <p class="kicker">렛츠코딩 라운지 · 수학 게임</p>
+        <h1>베지에 라이더</h1>
+        <p class="maker"><span>만든 사람</span>16세</p>
+        <div class="rule" aria-hidden="true"></div>
+        <p class="about">베지에 곡선을 그려 길을 만들고, 그 길을 따라 공을 깃발까지 굴리는 게임입니다.</p>
+        <p class="about">그래프를 그려 보는 과제에서 출발해, 플레이어가 점을 옮겨 자기 코스를 만들 수 있게 했습니다.</p>
+      </div>
+      <div class="skills">
+        <h2>미래역량</h2>
+        <svg id="radar" width="480" height="400" viewBox="0 0 480 400" role="img"
+          aria-label="문제해결력 2, 기획력 3, 공감능력 4, 융합적 사고 5, AI 활용능력 4, 심미적 감성 4 (5점 만점)"></svg>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const film = document.querySelector("#film");
+    const radar = document.querySelector("#radar");
+    const NS = "http://www.w3.org/2000/svg";
+    const SKILLS = [
+      ["문제해결력", 2], ["기획력", 3], ["공감능력", 4],
+      ["융합적 사고", 5], ["AI 활용능력", 4], ["심미적 감성", 4],
+    ];
+    const MAX = 5, R = 122, CX = 240, CY = 196;
+    const unit = SKILLS.map((_, i) => {
+      const a = (-90 + 60 * i) * Math.PI / 180;
+      return [Math.cos(a), Math.sin(a)];
+    });
+    const at = (i, v) => [CX + unit[i][0] * R * v / MAX, CY + unit[i][1] * R * v / MAX].map((n) => +n.toFixed(2));
+    const points = (values) => values.map((v, i) => at(i, v).join(",")).join(" ");
+    const make = (tag, attrs, text) => {
+      const el = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      if (text != null) el.textContent = text;
+      return radar.appendChild(el);
+    };
+
+    // 눈금(1~5점), 축, 역량 이름과 점수
+    const rings = [1, 2, 3, 4, 5].map((v) =>
+      make("polygon", { class: v === MAX ? "ring outer" : "ring", points: points(SKILLS.map(() => v)) }));
+    const axes = SKILLS.map((_, i) => {
+      const [x, y] = at(i, MAX);
+      return make("line", { class: "axis", x1: CX, y1: CY, x2: x, y2: y });
+    });
+    const shape = make("polygon", { class: "shape", points: points(SKILLS.map(() => 0)) });
+    const dots = SKILLS.map(() => make("circle", { class: "dot", cx: CX, cy: CY, r: 0 }));
+    const names = [], scores = [];
+    SKILLS.forEach(([name, score], i) => {
+      const [ux, uy] = unit[i];
+      const side = Math.abs(ux) > 0.1;
+      const anchor = side ? (ux > 0 ? "start" : "end") : "middle";
+      const [vx, vy] = at(i, MAX);
+      const x = vx + (side ? Math.sign(ux) * 14 : 0);
+      const y = side ? vy - 6 : (uy < 0 ? vy - 40 : vy + 30);
+      names.push(make("text", { class: "name", x, y, "text-anchor": anchor }, name));
+      scores.push(make("text", { class: "score", x, y: y + 29, "text-anchor": anchor }, score));
+    });
+
+    // 영상의 마지막 상태: 모양과 점을 점수 위치에 바로 놓는다
+    shape.setAttribute("points", points(SKILLS.map(([, s]) => s)));
+    dots.forEach((dot, i) => {
+      const [x, y] = at(i, SKILLS[i][1]);
+      dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("r", 5.5);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <title>타입 스톰 · 미래역량</title>
+  <link rel="stylesheet" href="assets/fonts/pretendard.css">
+  <script src="assets/gsap.min.js"></script>
+  <style>
+    :root {
+      --accent: #6fb6ff;
+      --ink: #f3f7ff;
+      --support: rgba(226, 236, 255, .74);
+      --grid: rgba(180, 205, 255, .2);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; background: #0d1121; font-family: "Pretendard Variable", sans-serif; }
+
+    #film {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #08101c;
+      color: var(--ink);
+    }
+
+    /* 전투기를 가운데 두고 잘라 키운 화면이 왼쪽 75%를 채운다 */
+    #play {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1440px;
+      height: 1080px;
+    }
+
+    /* 오른쪽 25%(480px). 왼쪽 100px은 투명에서 검정으로 넘어가는 그라데이션 */
+    .panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 580px;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .74) 100px, rgba(0, 0, 0, .84));
+    }
+
+    .info {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 480px;
+      height: 100%;
+      padding: 76px 46px 54px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      word-break: keep-all;
+    }
+
+    .info p, .info h1, .info h2 { margin: 0; }
+
+    .kicker {
+      color: var(--accent);
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+
+    .info h1 {
+      margin-top: 14px;
+      font-size: 72px;
+      line-height: 1.06;
+      font-weight: 860;
+      letter-spacing: -.05em;
+    }
+
+    .maker {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 28px;
+      font-weight: 640;
+      letter-spacing: -.03em;
+    }
+
+    .maker span {
+      padding: 4px 11px 5px;
+      border: 1.5px solid rgba(111, 182, 255, .6);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .rule { height: 2px; margin: 34px 0 30px; background: rgba(255, 255, 255, .16); transform-origin: left; }
+
+    .about {
+      color: var(--support);
+      font-size: 26px;
+      line-height: 1.5;
+      font-weight: 500;
+      letter-spacing: -.03em;
+    }
+
+    .about + .about { margin-top: 14px; }
+
+    .skills h2 {
+      font-size: 25px;
+      font-weight: 760;
+      letter-spacing: -.02em;
+      color: rgba(255, 255, 255, .9);
+    }
+
+    #radar { display: block; margin: 6px -24px 0; overflow: visible; }
+
+    #radar .ring { fill: none; stroke: var(--grid); stroke-width: 1.5; }
+    #radar .ring.outer { stroke: rgba(180, 205, 255, .34); }
+    #radar .axis { stroke: var(--grid); stroke-width: 1.5; }
+    #radar .shape { fill: rgba(111, 182, 255, .26); stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgba(111, 182, 255, .7)); }
+    #radar .dot { fill: #ffd166; filter: drop-shadow(0 0 6px rgba(255, 209, 102, .9)); }
+    #radar .name { fill: rgba(255, 255, 255, .86); font-size: 21px; font-weight: 640; letter-spacing: -.03em; }
+    #radar .score { fill: var(--accent); font-size: 28px; font-weight: 820; }
+  </style>
+</head>
+<body>
+  <main id="film" data-composition-id="type-storm-radar" data-start="0"
+    data-duration="10" data-width="1920" data-height="1080">
+    <video id="play" class="clip" data-start="0" data-duration="10" data-track-index="0"
+      src="assets/type-storm.mp4" muted playsinline></video>
+
+    <div class="panel" aria-hidden="true"></div>
+    <section class="info">
+      <div>
+        <p class="kicker">렛츠코딩 라운지 · 타자 게임</p>
+        <h1>타입 스톰</h1>
+        <div class="rule" aria-hidden="true"></div>
+        <p class="about">떨어지는 단어를 똑같이 입력해 레이저를 쏘고, 웨이브마다 보스를 물리치는 타자 슈팅 게임입니다.</p>
+        <p class="about">지루하기 쉬운 타자 연습을, 보스와 업그레이드 카드가 있는 슈팅 게임으로 바꿨습니다.</p>
+      </div>
+      <div class="skills">
+        <h2>미래역량</h2>
+        <svg id="radar" width="440" height="330" viewBox="0 0 440 330" role="img"
+          aria-label="문제해결력 4, 기획력 5, 공감능력 2, 융합적 사고 3, AI 활용능력 4, 심미적 감성 4 (5점 만점)"></svg>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const film = document.querySelector("#film");
+    const radar = document.querySelector("#radar");
+    const NS = "http://www.w3.org/2000/svg";
+    const SKILLS = [
+      ["문제해결력", 4], ["기획력", 5], ["공감능력", 2],
+      ["융합적 사고", 3], ["AI 활용능력", 4], ["심미적 감성", 4],
+    ];
+    const MAX = 5, R = 100, CX = 220, CY = 164;
+    const unit = SKILLS.map((_, i) => {
+      const a = (-90 + 60 * i) * Math.PI / 180;
+      return [Math.cos(a), Math.sin(a)];
+    });
+    const at = (i, v) => [CX + unit[i][0] * R * v / MAX, CY + unit[i][1] * R * v / MAX].map((n) => +n.toFixed(2));
+    const points = (values) => values.map((v, i) => at(i, v).join(",")).join(" ");
+    const make = (tag, attrs, text) => {
+      const el = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      if (text != null) el.textContent = text;
+      return radar.appendChild(el);
+    };
+
+    // 눈금(1~5점), 축, 역량 이름과 점수
+    const rings = [1, 2, 3, 4, 5].map((v) =>
+      make("polygon", { class: v === MAX ? "ring outer" : "ring", points: points(SKILLS.map(() => v)) }));
+    const axes = SKILLS.map((_, i) => {
+      const [x, y] = at(i, MAX);
+      return make("line", { class: "axis", x1: CX, y1: CY, x2: x, y2: y });
+    });
+    const shape = make("polygon", { class: "shape", points: points(SKILLS.map(() => 0)) });
+    const dots = SKILLS.map(() => make("circle", { class: "dot", cx: CX, cy: CY, r: 0 }));
+    const names = [], scores = [];
+    SKILLS.forEach(([name, score], i) => {
+      const [ux, uy] = unit[i];
+      const side = Math.abs(ux) > 0.1;
+      const anchor = side ? (ux > 0 ? "start" : "end") : "middle";
+      const [vx, vy] = at(i, MAX);
+      const x = vx + (side ? Math.sign(ux) * 14 : 0);
+      const y = side ? vy - 6 : (uy < 0 ? vy - 40 : vy + 30);
+      names.push(make("text", { class: "name", x, y, "text-anchor": anchor }, name));
+      scores.push(make("text", { class: "score", x, y: y + 29, "text-anchor": anchor }, score));
+    });
+
+    const timeline = gsap.timeline({ paused: true });
+
+    // 패널과 작품 정보
+    timeline.from(".panel", { opacity: 0, x: 60, duration: 0.6, ease: "power2.out" }, 0);
+    timeline.from(".kicker", { opacity: 0, x: -14, duration: 0.3, ease: "power2.out" }, 0.3);
+    timeline.from(".info h1", { opacity: 0, y: 18, duration: 0.42, ease: "power3.out" }, 0.4);
+    timeline.from(".rule", { scaleX: 0, duration: 0.4, ease: "power2.inOut" }, 0.8);
+    timeline.from(".about", { opacity: 0, y: 10, duration: 0.36, stagger: 0.18, ease: "sine.out" }, 0.95);
+
+    // 레이더 눈금
+    timeline.from(".skills h2", { opacity: 0, x: -14, duration: 0.3, ease: "power2.out" }, 1.55);
+    rings.forEach((ring, k) => timeline.from(ring, { opacity: 0, duration: 0.3, ease: "sine.out" }, 1.62 + k * 0.06));
+    axes.forEach((axis) => timeline.from(axis, { attr: { x2: CX, y2: CY }, duration: 0.42, ease: "power2.out" }, 1.7));
+    timeline.from(names, { opacity: 0, duration: 0.34, stagger: 0.05, ease: "sine.out" }, 1.9);
+    timeline.set(scores, { opacity: 0 }, 0);
+
+    // 여섯 축이 0점에서 같은 속도로 함께 자라다가, 각자 점수에 닿으면 멈춘다
+    const GROW = 2.55, STEP = [0.3, 0.32, 0.36, 0.42, 0.56];
+    timeline.to(dots, { attr: { r: 5.5 }, duration: 0.2, ease: "power2.out" }, GROW - 0.1);
+    let t = GROW;
+    for (let level = 1; level <= MAX; level += 1) {
+      const from = SKILLS.map(([, s]) => Math.min(s, level - 1));
+      const to = SKILLS.map(([, s]) => Math.min(s, level));
+      const ease = level === MAX ? "power2.out" : "none";
+      timeline.fromTo(shape, { attr: { points: points(from) } },
+        { attr: { points: points(to) }, duration: STEP[level - 1], ease, immediateRender: false }, t);
+      SKILLS.forEach(([, score], i) => {
+        if (score < level) return;
+        const [fx, fy] = at(i, level - 1), [tx, ty] = at(i, level);
+        timeline.fromTo(dots[i], { attr: { cx: fx, cy: fy } },
+          { attr: { cx: tx, cy: ty }, duration: STEP[level - 1], ease, immediateRender: false }, t);
+      });
+      t += STEP[level - 1];
+      // 이 단계에서 점수에 닿은 축: 점이 한 번 부풀고 점수가 나타난다
+      SKILLS.forEach(([, score], i) => {
+        if (score !== level) return;
+        timeline.fromTo(dots[i], { attr: { r: 10 } }, { attr: { r: 5.5 }, duration: 0.4, ease: "power2.out", immediateRender: false }, t);
+        timeline.fromTo(scores[i], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, t);
+      });
+    }
+
+    window.__timelines ??= {};
+    window.__timelines[film.dataset.compositionId] = timeline;
+    timeline.seek(0);
+  </script>
+</body>
+</html>

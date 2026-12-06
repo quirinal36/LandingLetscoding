@@ -1,0 +1,10 @@
+{
+  "name": "elemental-snake-radar",
+  "private": true,
+  "scripts": {
+    "prepare-media": "python3 prepare-media.py",
+    "dev": "npx --yes hyperframes@0.9.37 preview",
+    "check": "npx --yes hyperframes@0.9.37 check",
+    "render": "npx --yes hyperframes@0.9.37 render --fps 30 --quality high --strict"
+  }
+}
