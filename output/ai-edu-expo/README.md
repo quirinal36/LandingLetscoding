@@ -185,6 +185,8 @@ EXPO_PLAYWRIGHT=/path/to/playwright EXPO_CHROME=/path/to/chrome node output/ai-e
 ## 부스 그래픽 시안
 
 - `signboard-v3.html`: 주최측 제작 상호간판(2,930×1,000mm) 시안. 이전 안은 `signboard-v1.html`.
+- 상단 간판 인쇄본: `signboard-dark-print.html` → `../pdf/expo-signboard-2930x1000/`, 같은 디자인의 4,450×1,500mm판 `signboard-dark-print-4450x1500.html` → `../pdf/expo-signboard-4450x1500/`(2026-11-25). 글자는 간판 폭에 비례하고, 배경 `assets/booth-print/sign.svg`는 비율 차이(2.93→2.97)만큼 가로로 약 1.2% 늘어난다. RGB는 `export-banner.cjs`, CMYK(PDF/X-4)는 `SRC=… OUT=… TITLE=… sh export-cmyk.sh`로 만든다.
+- 사무용 A4 출력본: `python3 export-signboard-a4.py` → `../pdf/expo-signboard-4450x1500/signboard-4450x1500-a4-2pages.pdf`. 4,450×1,500mm RGB본을 가로 568×191.5mm로 줄여 가로 A4 2장에 나누고, 두 장은 5mm 겹친다. 프린터 인쇄 불가 여백을 피해 그림 바깥에 5mm 이상 흰 여백을 두며, 위아래 여백의 눈금이 겹침 구간을 표시한다. ①의 오른쪽 여백을 그림 끝선에서 잘라 ②의 겹침 구간 위에 덮어 붙인다.
 - `backwall.html`: 조립부스(3M×3M×2.5M) 안쪽 벽면 켈지 시안, 2,930×2,400mm 비율. 좌표 단위는 mm이며 실측 후 `--w`, `--h`만 고친다. 상단 체크박스로 패널 이음선(약 977·1,953mm)과 바닥 650mm 가림 구역을 표시한다. 문구는 2026-11-14 캐치프레이즈 토론 결과(체험을 넘어, 내 작품으로)다. 매뉴얼상 벽면 부착은 시트지·켈지만 가능하다.
 
 ## 2026-11-14 라운지 작품 교체

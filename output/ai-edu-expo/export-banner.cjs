@@ -45,13 +45,16 @@ const out = path.join(__dirname, '../pdf/expo-banner-147x230');
       await page.close();
       console.log('OK', path.relative(process.cwd(), file));
     }
-    const sign = await browser.newPage();
-    await sign.goto(pathToFileURL(path.join(__dirname, 'signboard-dark-print.html')).href);
-    await sign.evaluate(() => document.fonts.ready);
-    const signDir = path.join(out, '../expo-signboard-2930x1000');
-    await fs.mkdir(signDir, { recursive: true });
-    await sign.pdf({path: path.join(signDir, 'signboard-2930x1000-rgb.pdf'), printBackground: true, preferCSSPageSize: true});
-    await sign.close();
+    // 상단 간판: 주최측 2,930×1,000mm와 2026-11-25에 추가한 4,450×1,500mm. 디자인은 같고 글자는 간판 폭에 비례한다.
+    for (const [html, size] of [['signboard-dark-print.html', '2930x1000'], ['signboard-dark-print-4450x1500.html', '4450x1500']]) {
+      const sign = await browser.newPage();
+      await sign.goto(pathToFileURL(path.join(__dirname, html)).href);
+      await sign.evaluate(() => document.fonts.ready);
+      const signDir = path.join(out, `../expo-signboard-${size}`);
+      await fs.mkdir(signDir, { recursive: true });
+      await sign.pdf({path: path.join(signDir, `signboard-${size}-rgb.pdf`), printBackground: true, preferCSSPageSize: true});
+      await sign.close();
+    }
     require('node:child_process').execFileSync('python3', [path.join(__dirname, 'export-info-desk.py')], { stdio: 'inherit' });
   } finally {
     await browser.close();
