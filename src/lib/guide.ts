@@ -220,7 +220,7 @@ const SELECT = "id,slug,title,description,sort_order,updated_at,guide_lessons(id
 /** 세션과 편을 요청마다 읽는다. 준비 중인 편도 포함한다. DB 장애를 빈 목록으로 숨기지 않는다. */
 export async function getGuide(): Promise<Session[]> {
   const base = process.env.LETSCODING_LOUNGE_SUPABASE_URL;
-  const key = process.env.LETSCODING_LOUNGE_SUPABASE_ANON_KEY;
+  const key = process.env.LETSCODING_LOUNGE_SUPABASE_PUBLISHABLE_KEY;
   if (!base || !key) throw new Error("Missing guide Supabase environment variables");
   const url = new URL("/rest/v1/guide_sessions", base);
   url.searchParams.set("select", SELECT);

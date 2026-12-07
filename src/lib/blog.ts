@@ -130,7 +130,7 @@ export function decodePost(value: unknown): BlogPost {
 /** 공개 글만 요청마다 읽는다. DB 장애를 빈 목록/404로 숨기지 않는다. */
 export async function getPosts(): Promise<BlogPost[]> {
   const base = process.env.LETSCODING_LOUNGE_SUPABASE_URL;
-  const key = process.env.LETSCODING_LOUNGE_SUPABASE_ANON_KEY;
+  const key = process.env.LETSCODING_LOUNGE_SUPABASE_PUBLISHABLE_KEY;
   if (!base || !key) throw new Error("Missing blog Supabase environment variables");
   const url = new URL("/rest/v1/blog_posts", base);
   url.searchParams.set("select", "slug,title,summary,category,blocks,cover_image_url,cover_image_alt,author_name,author_title,published_at,created_at,updated_at");

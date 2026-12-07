@@ -39,7 +39,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 블로그는 Supabase의 `landing.blog_posts`에서 공개 글을 읽습니다. 목록·상세·RSS·사이트맵은 요청 시 DB를 조회하므로 글 변경에는 재빌드가 필요하지 않습니다. 블로그에서 카카오 로그인한 플랫폼 관리자와 지정 블로그 관리자만 작성·수정·삭제할 수 있습니다.
 
-서버 환경변수는 `LETSCODING_LOUNGE_SUPABASE_URL`, `LETSCODING_LOUNGE_SUPABASE_ANON_KEY`입니다. Data API의 Exposed schemas에 `landing`이 등록되어 있어야 합니다. 조회에 service-role 키는 사용하지 않습니다.
+서버 환경변수는 `LETSCODING_LOUNGE_SUPABASE_URL`, `LETSCODING_LOUNGE_SUPABASE_PUBLISHABLE_KEY`입니다. Data API의 Exposed schemas에 `landing`이 등록되어 있어야 합니다. 조회에 secret 키는 사용하지 않습니다.
 
 본문 `blocks`는 `{ type: "text", content }`, `{ type: "image", url, alt? }`, `{ type: "prompt", content }`를 지원합니다. 텍스트 안의 소제목·인용·코드 블록은 기존 문법을 유지합니다. 지원하지 않는 블록이나 DB 오류는 빈 글로 숨기지 않고 오류로 처리합니다.
 

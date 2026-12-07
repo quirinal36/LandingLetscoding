@@ -6,7 +6,7 @@ export async function proxy(request: NextRequest) {
   if (!request.cookies.getAll().some(({ name }) => name.startsWith("landing-auth"))) return response;
   const supabase = createServerClient(
     process.env.LETSCODING_LOUNGE_SUPABASE_URL!,
-    process.env.LETSCODING_LOUNGE_SUPABASE_ANON_KEY!,
+    process.env.LETSCODING_LOUNGE_SUPABASE_PUBLISHABLE_KEY!,
     {
       cookieOptions: { name: "landing-auth", httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/" },
       cookies: {

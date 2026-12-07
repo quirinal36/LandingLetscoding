@@ -21,7 +21,7 @@ assert.throws(() => parseBody('```\nunclosed'));
 
 const originalFetch = globalThis.fetch;
 process.env.LETSCODING_LOUNGE_SUPABASE_URL = 'https://example.supabase.co';
-process.env.LETSCODING_LOUNGE_SUPABASE_ANON_KEY = 'test-key';
+process.env.LETSCODING_LOUNGE_SUPABASE_PUBLISHABLE_KEY = 'test-key';
 const offsets = [];
 try {
   globalThis.fetch = async (url, options) => {

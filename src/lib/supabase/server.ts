@@ -11,7 +11,7 @@ export async function createClient() {
   const jar = await cookies();
   return createServerClient(
     process.env.LETSCODING_LOUNGE_SUPABASE_URL!,
-    process.env.LETSCODING_LOUNGE_SUPABASE_ANON_KEY!,
+    process.env.LETSCODING_LOUNGE_SUPABASE_PUBLISHABLE_KEY!,
     {
       cookieOptions: authCookieOptions,
       cookies: {

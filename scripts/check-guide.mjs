@@ -54,7 +54,7 @@ assert.equal(editable.chapters[1].start, '0:30'); assert.equal(editable.target_m
 // 데이터 조회
 const originalFetch = globalThis.fetch;
 process.env.LETSCODING_LOUNGE_SUPABASE_URL = 'https://example.supabase.co';
-process.env.LETSCODING_LOUNGE_SUPABASE_ANON_KEY = 'test-key';
+process.env.LETSCODING_LOUNGE_SUPABASE_PUBLISHABLE_KEY = 'test-key';
 try {
   globalThis.fetch = async (url, options) => {
     assert.equal(options.headers['Accept-Profile'], 'landing');
