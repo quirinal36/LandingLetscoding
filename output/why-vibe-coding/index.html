@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>바이브코딩을 해야만 하는 이유 · 렛츠코딩</title>
+<title>바이브코딩을 해야만 하는 이유 · 에듀픽AI</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* 길이 단위 cqw는 슬라이드 너비의 1%다. 조작: 오른쪽/왼쪽 화살표, 스페이스, 클릭, F(전체 화면). */
@@ -32,7 +32,7 @@ figcaption{margin-top:.9cqw;font-size:1.35cqw;font-weight:600;color:var(--sub)}
 .bar{position:absolute;z-index:9;left:0;bottom:0;height:.35cqw;background:var(--blue);transition:width .35s}
 
 /* 쪽 번호: 본문이 닿지 않는 오른쪽 여백 아래에 둔다. 아래 스크립트가 넣는다. */
-.pg{position:absolute;z-index:8;right:.9cqw;bottom:1.1cqw;font-size:1.15cqw;font-weight:650;line-height:1;color:var(--sub);font-variant-numeric:tabular-nums}:is(.cover,.full,.reason,.contact)>.pg{color:#fff}.cover>.pg{padding:.4cqw .6cqw;right:.5cqw;border-radius:.4cqw;background:rgba(11,16,28,.8)}
+.pg{position:absolute;z-index:8;right:.9cqw;bottom:1.1cqw;font-size:1.15cqw;font-weight:650;line-height:1;color:var(--sub);font-variant-numeric:tabular-nums}:is(.cover,.full,.hero,.reason,.contact)>.pg{color:#fff}:is(.cover,.hero)>.pg{padding:.4cqw .6cqw;right:.5cqw;border-radius:.4cqw;background:rgba(11,16,28,.8)}
 
 /* 표지 */
 .cover h1{position:absolute;left:5cqw;top:14.4cqw;font-size:6.5cqw;font-weight:850;line-height:1.18;letter-spacing:-.045em}
@@ -64,27 +64,22 @@ figcaption{margin-top:.9cqw;font-size:1.35cqw;font-weight:600;color:var(--sub)}
 .flow li:not(:last-child)::after{content:"";position:absolute;left:.57cqw;top:2.2cqw;bottom:-.4cqw;width:.16cqw;background:var(--line)}
 .flow b{display:block;font-size:2.05cqw;font-weight:750;letter-spacing:-.02em}.flow span{font-size:1.55cqw;line-height:1.5;color:var(--sub)}
 
-.ref{position:absolute;left:5cqw;top:16.8cqw;width:46.4cqw}.ref .shot{border-color:#2f6fd0;box-shadow:0 1.4cqw 3.4cqw rgba(35,80,180,.28)}.tree img{height:auto}
-.diskmap{position:absolute;left:5cqw;width:67cqw;top:18.4cqw}.diskmap img{height:auto}
-.own{position:absolute;right:5cqw;top:16.8cqw;width:37.6cqw;display:grid;gap:1.2cqw}.own figcaption{margin-top:.6cqw}
+.twin{position:absolute;left:5cqw;right:5cqw;top:19.4cqw;display:flex;gap:1.8cqw}.twin figure:first-child{flex:1.33 1 0}.twin figure{flex:2.178 1 0}.twin img{height:auto;border-radius:.4cqw;box-shadow:0 1.2cqw 3cqw rgba(35,60,120,.2)}.twin figcaption{margin-top:1.2cqw}
 
 .dashboard .head{right:auto;width:27cqw;top:8.4cqw}.dashboard h2{font-size:3.3cqw}
 .dashboard .shot{position:absolute;left:34.6cqw;right:0;top:8.4cqw;height:34.5cqw;border:0;border-radius:.8cqw 0 0 .8cqw;background:#0a0a0a}.dashboard .shot img{object-position:0 0}
 .nums{position:absolute;left:5cqw;top:25.6cqw;width:26cqw}.nums div{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:.95cqw 0}.nums dt{font-size:1.55cqw;color:var(--sub)}.nums dd{font-size:2.3cqw;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.biggest{left:75cqw;width:20cqw;top:18.4cqw}.biggest div{padding:1.13cqw 0}.biggest dd{font-size:2.1cqw}
 .dashboard .credit{left:34.6cqw;bottom:7.6cqw}
 
 .clips{position:absolute;left:0;right:0;top:18.6cqw;bottom:4.4cqw;display:grid;gap:.7cqw;grid-template-columns:repeat(6,1fr);grid-template-rows:1.3fr 1fr}
 .clips figure{position:relative;overflow:hidden;min-height:0;grid-column:span 2}.clips .half{grid-column:span 3}
 .clips figcaption{position:absolute;left:0;bottom:0;margin:0;padding:.5cqw 1.1cqw;background:rgba(19,26,43,.84);color:#fff}
 
-.prompt .said{position:absolute;left:5cqw;width:33cqw;top:15.6cqw}.prompt .said li{border-top:1px solid var(--line);padding:1.9cqw 0;font-size:2cqw;font-weight:650;line-height:1.45;letter-spacing:-.015em}
+.prompt .said{position:absolute;left:5cqw;width:33.4cqw;top:15.6cqw}.prompt .said li{border-top:1px solid var(--line);padding:1.9cqw 0 2.5cqw}.prompt .said b{display:block;font-size:2.15cqw;font-weight:800;letter-spacing:-.03em}.prompt .said span{display:block;text-wrap:balance;margin-top:.5cqw;font-size:1.65cqw;line-height:1.5;color:var(--sub)}
 .prompt .film{position:absolute;left:42cqw;right:0;top:15.6cqw;height:32.7cqw;overflow:hidden;background:#b9a3ee}
 .prompt .credit{bottom:3.4cqw}
 
-.slides{position:absolute;left:5cqw;right:5cqw;top:18.6cqw;display:grid;gap:1cqw;grid-template-columns:2fr 1fr}
-.slides .shot{aspect-ratio:16/9;border-radius:.5cqw}.slides .side{display:grid;gap:1cqw;align-content:start}
-.slides .big{align-self:start}.slides .big video{object-position:50% 20%}
+.hero{background:#20478f}.hero>video{position:absolute;inset:0}.hero .case{left:1.2cqw;right:auto;top:auto;bottom:1.2cqw;padding:.5cqw 1cqw;border-radius:.4cqw;background:rgba(11,16,28,.8);font-size:1.3cqw}.hero .case :is(a,b){color:#fff;text-decoration:none}
 
 .reason{background:var(--blue);color:#fff}.reason p{color:#e4ebff}
 .reason .ask{position:absolute;left:5cqw;top:5cqw;font-size:1.9cqw;font-weight:650}
@@ -98,12 +93,12 @@ figcaption{margin-top:.9cqw;font-size:1.35cqw;font-weight:600;color:var(--sub)}
 .wall div{aspect-ratio:16/10;overflow:hidden;border-radius:.7cqw}.wall .tl img{object-position:0 0}
 @keyframes drift{from{translate:0 0}to{translate:-2cqw -9cqw}}
 .cover::after,.contact::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b101c 30%,rgba(11,16,28,.82) 46%,rgba(11,16,28,0) 72%)}
-.contact::after{background:linear-gradient(90deg,#0b101c 34%,rgba(11,16,28,.86))}
+.contact::after{background:rgba(11,16,28,.8)}.contact .wall{left:-8cqw;width:124cqw}
 .cover h1,.cover p,.contact>:not(.wall){z-index:2}.cover .show{top:8.6cqw;bottom:auto;font-size:2cqw;font-weight:700;color:#fff}.cover p{color:#c6d0e4}
 /* 장면이 열릴 때 본문이 살짝 떠오른다 */
 @keyframes rise{from{opacity:0;translate:0 1.2cqw}}
-section.on>:is(.head,.diskmap,.rooms,.shot,.flow,.ref,.own,.nums,.clips,.said,.film,.slides,.quote,.phone,.talk,.lineup,.words){animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
-section.on>:is(.rooms,.shot,.ref,.clips,.film,.slides,.quote,.phone,.lineup){animation-delay:.12s}section.on>:is(.talk,.own,.nums,.flow,.said){animation-delay:.24s}
+section.on>:is(.head,.twin,.rooms,.shot,.flow,.nums,.clips,.said,.film,.slides,.quote,.phone,.talk,.words){animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+section.on>:is(.rooms,.shot,.clips,.film,.slides,.quote,.phone){animation-delay:.12s}section.on>:is(.talk,.nums,.flow,.said){animation-delay:.24s}
 .full>img{position:absolute;inset:0}
 .holo>img{top:2.6cqw}.holo::after{background:linear-gradient(#050a16 6%,rgba(5,10,22,0) 14%,rgba(5,10,22,0) 56%,#050a16 80%)}
 .chain{display:flex;gap:.9cqw;margin-top:2cqw}.chain li{flex:1;border-top:.22cqw solid #6fe3ff;padding-top:.9cqw;font-size:1.95cqw;font-weight:750;letter-spacing:-.02em}
@@ -120,11 +115,9 @@ section.on>:is(.rooms,.shot,.ref,.clips,.film,.slides,.quote,.phone,.lineup){ani
 .winter .talk{right:4cqw;top:24cqw;width:23cqw}
 .admin{background:#abc0d2}.admin .head{left:45cqw;top:11cqw}.admin .head p,.admin .credit,.admin .case a{color:#26364a}.admin .case b{color:var(--ink)}.admin .case a{text-decoration-color:#6f879d}
 .admin .talk{left:5cqw;top:9.4cqw;width:34cqw}.admin .talk p{font-size:1.85cqw}.admin ul{position:absolute;left:45cqw;right:5cqw;top:28.4cqw}.admin ul li{border-top:1px solid #7f98ad;padding:1.25cqw 0;font-size:1.95cqw;font-weight:700;letter-spacing:-.02em}
-.lineup{position:absolute;left:5cqw;right:5cqw;top:12.4cqw}.lineup li{display:grid;grid-template-columns:37cqw 1fr;gap:2cqw;align-items:center;border-top:1px solid var(--line);padding:1.02cqw 0}.lineup b{font-size:2.1cqw;font-weight:800;letter-spacing:-.03em}.lineup span{font-size:1.65cqw;line-height:1.45;color:var(--sub)}.lineup small{display:block;font-size:1.4cqw;font-weight:500;color:var(--sub);letter-spacing:0;margin-top:.15cqw}
-.terms{position:absolute;left:5cqw;right:5cqw;bottom:3.6cqw;display:flex;gap:3.4cqw;align-items:baseline;background:var(--blue);color:#fff;border-radius:.8cqw;padding:1.35cqw 2cqw}.terms b{font-size:2.3cqw;font-weight:800;letter-spacing:-.02em}.terms span{margin-left:auto;font-size:1.45cqw}
-.contact h2{position:absolute;left:5cqw;top:9cqw;font-size:5cqw;font-weight:850;line-height:1.22;letter-spacing:-.045em}.contact>p{position:absolute;left:5cqw;top:24.4cqw;width:46cqw;color:#c6d0e4;font-size:1.9cqw}
-.contact dl{position:absolute;left:5cqw;bottom:6cqw;font-size:2.3cqw;font-weight:750;line-height:1.75}.contact dl div{display:flex}.contact dt{width:8cqw;color:#9fb0cd;font-weight:500}
-.qr{position:absolute;right:6cqw;top:12.6cqw;width:25cqw;background:#fff;border-radius:1.2cqw;padding:1.2cqw 1.2cqw 1.6cqw;text-align:center;color:var(--ink);font-size:1.75cqw;font-weight:750}.qr img{height:auto}
+.recap .head{top:4.4cqw}.recap ol{position:absolute;left:5cqw;right:5cqw;top:11.6cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:1.9cqw 2cqw}
+.recap a{display:block;color:inherit;text-decoration:none}.recap a:focus-visible{outline:.2cqw solid var(--blue);outline-offset:.4cqw}.recap img{height:13.4cqw;border-radius:.6cqw;object-position:50% 0;border:1px solid var(--line)}.recap b{display:block;margin-top:.8cqw;font-size:1.95cqw;font-weight:800;letter-spacing:-.03em}.recap span:not(.pg){font-size:1.5cqw;line-height:1.45;color:var(--sub)}
+.contact h2{position:absolute;inset:0;display:grid;place-items:center;font-size:10cqw;font-weight:850;letter-spacing:-.045em}
 
 /* 사례 2: SNS 발행 자동화 */
 .sns>img{inset:6.4cqw 0 0;height:calc(100% - 6.4cqw);object-position:50% 0}.sns::after{background:linear-gradient(#0a0e18 12%,rgba(10,14,24,.15) 27%,rgba(10,14,24,.3) 48%,#0a0e18 76%)}
@@ -156,9 +149,9 @@ section.on>.pane{animation:rise .6s cubic-bezier(.2,.8,.2,1) .12s backwards}
 <main class="deck">
 
 <section class="cover">
-  <p class="show">렛츠코딩 바이브코딩 쇼케이스</p>
+  <p class="show">바이브코딩 쇼케이스</p>
   <h1>바이브코딩을<br>해야만 하는<br>이유</h1>
-  <p>주식회사 렛츠코딩 이형구</p>
+  <p>에듀픽AI</p>
   <div class="wall" aria-hidden="true"><div><img src="assets/house-living.jpg" alt=""></div><div><video src="assets/motion-flat.mp4" poster="assets/motion-flat.jpg" muted loop playsinline></video></div><div class="tl"><img src="assets/excel-dashboard.png" alt=""></div><div><video src="assets/motion-iso.mp4" poster="assets/motion-iso.jpg" muted loop playsinline></video></div><div><video src="assets/house-orbit.mp4" poster="assets/house-orbit.jpg" muted loop playsinline></video></div><div><video src="assets/motion-hand.mp4" poster="assets/motion-hand.jpg" muted loop playsinline></video></div><div><img src="assets/room-holo.jpg" alt=""></div><div class="tl"><img src="assets/room-booking.png" alt=""></div><div><video src="assets/motion-morph.mp4" poster="assets/motion-morph.jpg" muted loop playsinline></video></div><div><img src="assets/expo_2.jpg" alt=""></div><div><video src="assets/motion-3d.mp4" poster="assets/motion-3d.jpg" muted loop playsinline></video></div><div><img src="assets/house-front.jpg" alt=""></div><div><video src="assets/expo-cover.mp4" poster="assets/expo-cover.jpg" muted loop playsinline></video></div><div class="tl"><img src="assets/quote-sheet.png" alt=""></div><div><img src="assets/house-dining.jpg" alt=""></div></div>
 </section>
 
@@ -180,7 +173,7 @@ section.on>.pane{animation:rise .6s cubic-bezier(.2,.8,.2,1) .12s backwards}
 
 <section>
   <div class="case"><span><b>사례 1</b>3D 공간 모델링</span><a href="https://deep-court-house.turboguy36.workers.dev/" target="_blank" rel="noopener">깊은마당집 열기</a></div>
-  <div class="head"><h2>공개된 영상을 보고 다시 그린 집입니다</h2><p>아래 장면은 사진이 아니라 모두 3D로 만든 화면입니다.</p></div>
+  <div class="head"><h2>아래 장면은 사진이 아닙니다.<br>3D로 만든 화면입니다.</h2></div>
   <div class="rooms">
     <figure class="big"><img src="assets/house-living.jpg" alt="3D로 만든 거실과 식탁"><figcaption>거실</figcaption></figure>
     <figure><img src="assets/house-front.jpg" alt="3D로 만든 집의 정면"><figcaption>길에서 본 정면</figcaption></figure>
@@ -229,13 +222,13 @@ section.on>.pane{animation:rise .6s cubic-bezier(.2,.8,.2,1) .12s backwards}
 
 <section class="booking">
   <div class="case"><span><b>사례 3</b>예약과 행정 업무</span><a href="https://room.letscoding.kr" target="_blank" rel="noopener">room.letscoding.kr 열기</a></div>
-  <div class="head"><h2>예약부터 결제까지 받는 실제 서비스입니다</h2><p>날짜와 시간을 고르면 주말 할인과 부가세를 계산해 금액을 보여 줍니다.</p></div>
+  <div class="head"><h2>고객 예약 시스템 제작하기</h2><p>날짜와 시간을 고르면 주말 할인과 부가세를 계산해 금액을 보여 줍니다.</p></div>
   <div class="shot"><img src="assets/room-booking.png" alt="렛츠코딩 공간대여에서 12월 22일 A실 데이를 골라 660,000원이 계산된 화면"></div>
 </section>
 
 <section>
   <div class="case"><span><b>사례 3</b>예약과 행정 업무</span><a href="https://room.letscoding.kr" target="_blank" rel="noopener">room.letscoding.kr 열기</a></div>
-  <div class="head"><h2>견적서는 고객이 직접 만들어 받아 갑니다</h2><p>담당자가 문서를 열고, 금액을 옮겨 적고, 메일에 첨부하던 일을 화면 세 개로 줄였습니다.</p></div>
+  <div class="head"><h2>견적서 확인하고 이메일 보내기</h2><p>담당자가 문서를 열고, 금액을 옮겨 적고, 메일에 첨부하던 일을 화면 세 개로 줄였습니다.</p></div>
   <ol class="quote">
     <li><b>정보를 입력합니다</b><div class="shot"><img src="assets/quote-form.png" alt="사업자명, 등록번호, 담당자, 이메일을 적는 견적서 작성 창"></div></li>
     <li><b>견적서가 만들어집니다</b><div class="shot cut"><img src="assets/quote-sheet.png" alt="공급가액과 부가세, 총 견적금액 660,000원이 적힌 대관 견적서"></div></li>
@@ -245,12 +238,12 @@ section.on>.pane{animation:rise .6s cubic-bezier(.2,.8,.2,1) .12s backwards}
 
 <section class="tax">
   <div class="case"><span><b>사례 3</b>예약과 행정 업무</span><a href="https://room.letscoding.kr" target="_blank" rel="noopener">room.letscoding.kr 열기</a></div>
-  <div class="head"><h2>결제 뒤에 따라오는<br>서류도 함께 처리합니다</h2></div>
+  <div class="head"><h2>사업자등록증 사진으로 받고,<br>세금계산서 발행하기</h2></div>
   <ol class="flow">
     <li><b>증빙을 고릅니다</b><span>카드 매출전표, 전자세금계산서, 지출증빙용·소득공제용 현금영수증</span></li>
     <li><b>사업자등록증을 올립니다</b><span>사업자명, 등록번호, 대표자, 주소를 읽어 자동으로 채웁니다</span></li>
     <li><b>결제를 마칩니다</b><span>현금영수증은 계좌이체 결제창에서 용도를 골라 신청합니다</span></li>
-    <li><b>세금계산서가 바로빌로 넘어갑니다</b><span>국세청에 전송됐는지도 내 예약에서 확인합니다</span></li>
+    <li><b>세금계산서가 발행됩니다</b><span>국세청에 전송됐는지도 내 예약에서 확인합니다</span></li>
   </ol>
   <div class="shot form"><img src="assets/room-tax.png" alt="전자세금계산서를 골라 사업자등록증을 올리는 예약 및 결제 창"></div>
 </section>
@@ -278,19 +271,11 @@ section.on>.pane{animation:rise .6s cubic-bezier(.2,.8,.2,1) .12s backwards}
 
 <section class="tree">
   <div class="case"><span><b>사례 4</b>엑셀 업무 자동화</span><a href="https://github.com/quirinal36/ExcelAutomation" target="_blank" rel="noopener">GitHub 저장소 열기</a></div>
-  <div class="head"><h2>TreeSize처럼, 무엇이 용량을 차지하는지 찾습니다</h2><p>설치해서 쓰던 프로그램에서 아이디어를 얻어, 결과를 엑셀로 받는 나만의 도구를 만들었습니다.</p></div>
-  <figure class="ref"><div class="shot"><img src="assets/treesize.png" alt="폴더 크기를 네모 넓이로 보여 주는 TreeSize 화면"></div><figcaption>참고한 프로그램, TreeSize</figcaption></figure>
-  <div class="own">
-    <figure><div class="shot"><img src="assets/excel-disk-setting.png" alt="살펴볼 드라이브, 폴더 깊이, 최소 크기, 표시 개수를 정하는 설정 다섯 줄"></div><figcaption>직접 만든 도구: 설정 다섯 줄로 범위를 정합니다</figcaption></figure>
-    <figure><div class="shot"><img src="assets/excel-disk-result.png" alt="전체 1.82TB, 사용 중 579GB, 남은 공간 1.25TB가 정리된 엑셀 표"></div><figcaption>받은 결과: 다른 PC의 1.82TB 드라이브를 정리한 엑셀</figcaption></figure>
+  <div class="head"><h2>TreeSize처럼, 엑셀로 용량 지도를 그렸습니다</h2><p>설치해서 쓰던 프로그램에서 아이디어를 얻어, 같은 드라이브를 엑셀 파일 하나로 정리했습니다.</p></div>
+  <div class="twin">
+    <figure><img src="assets/treesize.png" alt="폴더 크기를 네모 넓이로 보여 주는 TreeSize 화면"><figcaption>참고한 프로그램, TreeSize</figcaption></figure>
+    <figure><img src="assets/excel-disk-map.png" alt="엑셀에서 연 C 드라이브 용량 지도. Users 134.3GB, Program Files 40.0GB, Windows 38.3GB, ProgramData 29.9GB, 남은 공간 63.1GB"><figcaption>직접 만든 엑셀 용량 지도: 네모가 클수록 용량이 큽니다</figcaption></figure>
   </div>
-</section>
-
-<section class="map">
-  <div class="case"><span><b>사례 4</b>엑셀 업무 자동화</span><a href="https://github.com/quirinal36/ExcelAutomation" target="_blank" rel="noopener">GitHub 저장소 열기</a></div>
-  <div class="head"><h2>같은 드라이브를 엑셀 용량 지도로 그렸습니다</h2><p>네모가 클수록 용량이 큽니다. 엑셀 칸을 색칠하고 합쳐서 만들어, 열어 보는 데 다른 프로그램이 필요 없습니다.</p></div>
-  <div class="diskmap"><img src="assets/excel-disk-map.png" alt="엑셀에서 연 C 드라이브 용량 지도. Users 134.3GB, Program Files 40.0GB, Windows 38.3GB, ProgramData 29.9GB, 남은 공간 63.1GB"></div>
-  <dl class="nums biggest"><div><dt>Program Files</dt><dd>40.0GB</dd></div><div><dt>가상 하드 디스크</dt><dd>22.3GB</dd></div><div><dt>WinSxS</dt><dd>17.2GB</dd></div><div><dt>Docker</dt><dd>12.5GB</dd></div><div><dt>uv 캐시</dt><dd>12.2GB</dd></div><div><dt>휴지통</dt><dd>8.0GB</dd></div></dl>
 </section>
 
 <section class="dashboard">
@@ -303,7 +288,7 @@ section.on>.pane{animation:rise .6s cubic-bezier(.2,.8,.2,1) .12s backwards}
 
 <section>
   <div class="case"><span><b>사례 5</b>모션그래픽 영상</span><a href="https://play.letscoding.kr/play/b46c7c07-7873-4ff7-9a30-e5cb5bfda08f?v=1793591215274" target="_blank" rel="noopener">영상과 프롬프트 열기</a></div>
-  <div class="head"><h2>머릿속 장면을 글로 적어 영상으로 만듭니다</h2><p>다섯 편 모두 스타일과 이야기를 프롬프트로 설명해 만들었습니다.</p></div>
+  <div class="head"><h2>동영상 제작에 추가 비용이 들어가지 않습니다</h2><p>구독 중인 챗GPT 또는 클로드로 만들었습니다.</p></div>
   <div class="clips">
     <figure class="half"><video src="assets/motion-hand.mp4" poster="assets/motion-hand.jpg" muted loop playsinline></video><figcaption>손그림</figcaption></figure>
     <figure class="half"><video src="assets/motion-iso.mp4" poster="assets/motion-iso.jpg" muted loop playsinline></video><figcaption>아이소메트릭</figcaption></figure>
@@ -315,19 +300,18 @@ section.on>.pane{animation:rise .6s cubic-bezier(.2,.8,.2,1) .12s backwards}
 
 <section class="prompt">
   <div class="case"><span><b>사례 5</b>모션그래픽 영상</span><a href="https://play.letscoding.kr/play/b46c7c07-7873-4ff7-9a30-e5cb5bfda08f?v=1793591215274" target="_blank" rel="noopener">영상과 프롬프트 열기</a></div>
-  <div class="head"><h2>글로 적은 도시가 스스로 지어집니다</h2></div>
-  <ol class="said"><li>벽이 솟아오르고 지붕이 덮입니다</li><li>창문에 차례로 불이 켜집니다</li><li>자동차와 드론이 움직입니다</li><li>카메라가 빠지며 섬 전체를 보여 줍니다</li><li>라벤더, 민트, 복숭아색, 하늘색</li></ol>
+  <div class="head"><h2>전문 스튜디오에 맡기지 않아도 됩니다</h2></div>
+  <ul class="said">
+    <li><b>편집 프로그램을 배우지 않습니다</b><span>보고 싶은 장면을 평소 말투로 적습니다</span></li>
+    <li><b>전문 용어를 몰라도 됩니다</b><span>마음에 드는 영상을 보여 주고 “이런 느낌으로”라고 합니다</span></li>
+    <li><b>고치는 것도 말로 합니다</b><span>“건물이 더 천천히 올라오게 해 줘”라고 하면 다시 만듭니다</span></li>
+  </ul>
   <div class="film"><video src="assets/motion-iso.mp4" poster="assets/motion-iso.jpg" muted loop playsinline aria-label="미니어처 도시가 스스로 지어지고 이소폴리스라는 제목이 나타나는 영상"></video></div>
-  <p class="credit">실제 프롬프트에서 장면과 색 부분만 줄여 옮겼습니다.</p>
 </section>
 
-<section>
-  <div class="case"><span><b>사례 6</b>발표 슬라이드</span><a href="https://www.letscoding.kr/expo-talk" target="_blank" rel="noopener">발표 슬라이드 열기</a></div>
-  <div class="head"><h2>발표 자료도 웹페이지로 만듭니다</h2><p>영상이 장면 안에서 재생되고, 주소만 알면 누구나 다시 볼 수 있습니다. 지금 보시는 슬라이드도 그렇게 만들었습니다.</p></div>
-  <div class="slides">
-    <div class="shot big"><video src="assets/expo-cover.mp4" poster="assets/expo-cover.jpg" muted loop playsinline aria-label="렛츠코딩 라운지 발표 슬라이드의 표지 영상"></video></div>
-    <div class="side"><div class="shot"><img src="assets/expo_2.jpg" alt="미래세대에게 요구되는 역량 낱말 슬라이드"></div><div class="shot"><img src="assets/expo_7.jpg" alt="도서관 책 순서 정돈 AI 슬라이드"></div></div>
-  </div>
+<section class="hero">
+  <video src="assets/expo-transition.mp4" poster="assets/expo-transition.jpg" muted loop playsinline aria-label="발표 슬라이드 표지의 낱말이 날아가 미래 역량 낱말로 바뀌는 전환 효과"></video>
+  <div class="case"><a href="https://www.letscoding.kr/expo-talk" target="_blank" rel="noopener"><span><b>사례 6</b>발표 슬라이드</span></a></div>
 </section>
 
 <section class="reason">
@@ -340,23 +324,20 @@ section.on>.pane{animation:rise .6s cubic-bezier(.2,.8,.2,1) .12s backwards}
   </ul>
 </section>
 
-<section>
-  <div class="head" style="top:5cqw"><h2>하루 6시간, 직접 만드는 법을 배웁니다</h2></div>
-  <ol class="lineup">
-    <li><b>내 홈페이지 직접 만들기<small>소상공인, 1인 창업자, 강사</small></b><span>AI로 첫 화면을 만들고 도메인을 연결해 공개합니다</span></li>
-    <li><b>웹페이지에 기능 붙이기<small>홈페이지를 이미 만든 분</small></b><span>온라인 결제, 문자·알림톡, 본인인증, 세금계산서·현금영수증</span></li>
-    <li><b>엑셀·파워포인트 업무 자동화<small>반복 보고 업무가 많은 직장인</small></b><span>흩어진 매출 파일을 합쳐 대시보드와 보고서를 만듭니다</span></li>
-    <li><b>셀프 마케팅 자동화 에이전트<small>소상공인, 마케팅 담당자</small></b><span>블로그·SNS 글과 이미지를 만들어 정해진 요일에 발행합니다</span></li>
-    <li><b>학원 업무 시스템 AI 에이전트<small>학원 원장, 교습소 운영자</small></b><span>출결 알림, 수강료 안내, 모집 글과 상담 응대를 자동화합니다</span></li>
+<section class="recap">
+  <div class="head"><h2>오늘 함께 확인한 자동화</h2></div>
+  <ol>
+    <li><a data-case="사례 1" href="#"><img src="assets/house-living.jpg" alt=""><b>3D 공간 모델링</b><span>집을 돌려 보고 안을 걸었습니다</span></a></li>
+    <li><a data-case="사례 2" href="#"><img src="assets/sns-cards.jpg" alt=""><b>SNS 발행 자동화</b><span>시트에 체크해 글을 예약했습니다</span></a></li>
+    <li><a data-case="사례 3" href="#"><img src="assets/room-booking.png" alt=""><b>예약과 행정 업무</b><span>견적서, 세금계산서, 알림톡을 이었습니다</span></a></li>
+    <li><a data-case="사례 4" href="#"><img src="assets/excel-disk-map.png" alt=""><b>엑셀 업무 자동화</b><span>용량 지도와 매출 대시보드를 보았습니다</span></a></li>
+    <li><a data-case="사례 5" href="#"><img src="assets/motion-iso.jpg" alt=""><b>모션그래픽 영상</b><span>글로 적은 장면이 영상이 되었습니다</span></a></li>
+    <li><a data-case="사례 6" href="#"><img src="assets/expo-cover.jpg" alt=""><b>발표 슬라이드</b><span>화면이 바뀌는 효과까지 만들었습니다</span></a></li>
   </ol>
-  <div class="terms"><b>과정당 6시간</b><b>한 팀 1~15명</b><b>팀당 60만 원</b><span>부가세와 대관료 별도</span></div>
 </section>
 
 <section class="contact">
-  <h2>가장 먼저 줄이고 싶은 일<br>하나를 들려주세요</h2>
-  <p>인원과 일정, 수준에 맞춰 강의 구성을 조정해 드립니다.</p>
-  <dl><div><dt>전화</dt><dd>063-714-2536</dd></div><div><dt>이메일</dt><dd>leehg@letscoding.kr</dd></div><div><dt>강의</dt><dd>room.letscoding.kr</dd></div></dl>
-  <div class="qr"><img src="assets/qr-courses.svg" alt="강의 소개 페이지로 가는 QR 코드">강의 소개와 일정 예약</div>
+  <h2>에듀픽AI</h2>
 </section>
 
 <div class="bar"></div>
@@ -365,6 +346,7 @@ section.on>.pane{animation:rise .6s cubic-bezier(.2,.8,.2,1) .12s backwards}
 (() => {
   const deck = document.querySelector(".deck"), wall = deck.querySelector('.wall'), twin = deck.querySelector('.contact').prepend(wall.cloneNode(true)), slides = [...deck.querySelectorAll("section")], bar = deck.querySelector(".bar");
   slides.forEach((s, i) => { const n = document.createElement("span"); n.className = "pg"; n.textContent = `${i + 1} / ${slides.length}`; s.append(n); });
+  deck.querySelectorAll("[data-case]").forEach(a => { a.href = "#" + (slides.findIndex(s => s.querySelector(".case b")?.textContent === a.dataset.case) + 1); }); // 복습 쪽의 그림을 누르면 그 사례로 간다
   let cur = -1;
   const steps = () => [...slides[cur].querySelectorAll(".step")];
   function go(n, shown) { // shown: 뒤로 갈 때는 단계가 다 펼쳐진 채로 연다
