@@ -19,3 +19,20 @@ for (const reference of new Set(references)) {
   published = published.replaceAll(`"${reference}"`, `"/expo-talk/${filename}"`);
 }
 await writeFile(path.join(destination, "index.html"), published);
+
+// 바이브코딩 쇼케이스(/why-vibe-coding). 글꼴은 public/fonts에 있는 것을 쓴다.
+{
+  const source = "output/why-vibe-coding";
+  const destination = "public/why-vibe-coding";
+  const html = await readFile(path.join(source, "index.html"), "utf8");
+  await mkdir(path.join(destination, "assets"), { recursive: true });
+  for (const file of new Set([...html.matchAll(/"(assets\/[^"]+)"/g)].map(match => match[1]))) {
+    await copyFile(path.join(source, file), path.join(destination, file));
+  }
+  const fonts = await readFile(path.join(source, "fonts/fonts.css"), "utf8");
+  await writeFile(path.join(destination, "fonts.css"), fonts.replaceAll("url(Pretendard", "url(/fonts/pretendard/Pretendard"));
+  await writeFile(
+    path.join(destination, "index.html"),
+    html.replaceAll('"assets/', '"/why-vibe-coding/assets/').replace('"fonts/fonts.css"', '"/why-vibe-coding/fonts.css"'),
+  );
+}
