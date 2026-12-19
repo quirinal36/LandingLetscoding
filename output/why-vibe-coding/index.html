@@ -32,7 +32,7 @@ figcaption{margin-top:.9cqw;font-size:1.35cqw;font-weight:600;color:var(--sub)}
 .bar{position:absolute;z-index:9;left:0;bottom:0;height:.35cqw;background:var(--blue);transition:width .35s}
 
 /* 쪽 번호: 본문이 닿지 않는 오른쪽 여백 아래에 둔다. 아래 스크립트가 넣는다. */
-.pg{position:absolute;z-index:8;right:.9cqw;bottom:1.1cqw;font-size:1.15cqw;font-weight:650;line-height:1;color:var(--sub);font-variant-numeric:tabular-nums}:is(.cover,.full,.hero,.reason,.contact)>.pg{color:#fff}:is(.cover,.hero)>.pg{padding:.4cqw .6cqw;right:.5cqw;border-radius:.4cqw;background:rgba(11,16,28,.8)}
+.pg{position:absolute;z-index:8;right:.9cqw;bottom:1.1cqw;font-size:1.15cqw;font-weight:650;line-height:1;color:var(--sub);font-variant-numeric:tabular-nums}:is(.cover,.full,.reason,.contact)>.pg{color:#fff}.cover>.pg{padding:.4cqw .6cqw;right:.5cqw;border-radius:.4cqw;background:rgba(11,16,28,.8)}
 
 /* 표지 */
 .cover h1{position:absolute;left:5cqw;top:14.4cqw;font-size:6.5cqw;font-weight:850;line-height:1.18;letter-spacing:-.045em}
@@ -79,7 +79,7 @@ figcaption{margin-top:.9cqw;font-size:1.35cqw;font-weight:600;color:var(--sub)}
 .prompt .film{position:absolute;left:42cqw;right:0;top:15.6cqw;height:32.7cqw;overflow:hidden;background:#b9a3ee}
 .prompt .credit{bottom:3.4cqw}
 
-.hero{background:#20478f}.hero>video{position:absolute;inset:0}.hero .case{left:1.2cqw;right:auto;top:auto;bottom:1.2cqw;padding:.5cqw 1cqw;border-radius:.4cqw;background:rgba(11,16,28,.8);font-size:1.3cqw}.hero .case :is(a,b){color:#fff;text-decoration:none}
+.hero .head{right:auto;width:25cqw;top:10.4cqw}.hero .head p{margin-top:1.6cqw}.hero .shot{position:absolute;left:33cqw;right:5cqw;top:10.4cqw;aspect-ratio:16/9;box-shadow:0 1.2cqw 3cqw rgba(35,60,120,.2)}
 
 .reason{background:var(--blue);color:#fff}.reason p{color:#e4ebff}
 .reason .ask{position:absolute;left:5cqw;top:5cqw;font-size:1.9cqw;font-weight:650}
@@ -310,8 +310,9 @@ section.on>.pane{animation:rise .6s cubic-bezier(.2,.8,.2,1) .12s backwards}
 </section>
 
 <section class="hero">
-  <video src="assets/expo-transition.mp4" poster="assets/expo-transition.jpg" muted loop playsinline aria-label="발표 슬라이드 표지의 낱말이 날아가 미래 역량 낱말로 바뀌는 전환 효과"></video>
-  <div class="case"><a href="https://www.letscoding.kr/expo-talk" target="_blank" rel="noopener"><span><b>사례 6</b>발표 슬라이드</span></a></div>
+  <div class="case"><span><b>사례 6</b>발표 슬라이드</span><a href="https://www.letscoding.kr/expo-talk" target="_blank" rel="noopener">발표 슬라이드 열기</a></div>
+  <div class="head"><h2>발표 자료도<br>웹페이지로<br>만듭니다</h2><p>쪽을 넘기면 낱말이 날아가 다른 낱말로 바뀝니다. 이런 전환 효과도 말로 설명해 만듭니다.</p></div>
+  <div class="shot"><video src="assets/expo-transition.mp4" poster="assets/expo-transition.jpg" muted loop playsinline aria-label="발표 슬라이드 표지의 낱말이 날아가 미래 역량 낱말로 바뀌는 전환 효과"></video></div>
 </section>
 
 <section class="reason">
