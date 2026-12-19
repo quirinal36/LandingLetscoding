@@ -64,11 +64,15 @@ figcaption{margin-top:.9cqw;font-size:1.35cqw;font-weight:600;color:var(--sub)}
 .flow li:not(:last-child)::after{content:"";position:absolute;left:.57cqw;top:2.2cqw;bottom:-.4cqw;width:.16cqw;background:var(--line)}
 .flow b{display:block;font-size:2.05cqw;font-weight:750;letter-spacing:-.02em}.flow span{font-size:1.55cqw;line-height:1.5;color:var(--sub)}
 
-.twin{position:absolute;left:5cqw;right:5cqw;top:19.4cqw;display:flex;gap:1.8cqw}.twin figure:first-child{flex:1.33 1 0}.twin figure{flex:2.178 1 0}.twin img{height:auto;border-radius:.4cqw;box-shadow:0 1.2cqw 3cqw rgba(35,60,120,.2)}.twin figcaption{margin-top:1.2cqw}
 
 .dashboard .head{right:auto;width:27cqw;top:8.4cqw}.dashboard h2{font-size:3.3cqw}
 .dashboard .shot{position:absolute;left:34.6cqw;right:0;top:8.4cqw;height:34.5cqw;border:0;border-radius:.8cqw 0 0 .8cqw;background:#0a0a0a}.dashboard .shot img{object-position:0 0}
 .nums{position:absolute;left:5cqw;top:25.6cqw;width:26cqw}.nums div{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:.95cqw 0}.nums dt{font-size:1.55cqw;color:var(--sub)}.nums dd{font-size:2.3cqw;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.week h3{font-size:1.8cqw;font-weight:750;letter-spacing:-.02em}.when{position:absolute;left:5cqw;top:19cqw;width:52cqw}.what{position:absolute;left:63cqw;right:5cqw;top:19cqw}
+.heat{display:grid;grid-template-columns:2.6cqw repeat(11,1fr);gap:.35cqw;margin-top:1.2cqw}.heat em{font-style:normal;color:var(--sub);font-size:1.3cqw;text-align:left}.heat b{align-self:center;font-size:1.5cqw;font-weight:700}.heat span{height:4.1cqw;border-radius:.3cqw}
+.when figcaption{display:flex;align-items:center;justify-content:flex-end;gap:.7cqw;font-size:1.25cqw}.when figcaption i{width:9cqw;height:.9cqw;border-radius:.2cqw;background:linear-gradient(90deg,#e6ecfb,#1b3fbd)}
+.what ul{margin-top:1.2cqw}.what li{display:grid;grid-template-columns:1fr auto;padding:.1cqw 0 1.35cqw;font-size:1.65cqw}.what li b{font-weight:750;font-variant-numeric:tabular-nums}.what li i{grid-column:1/-1;height:.95cqw;margin-top:.45cqw;border-radius:0 .3cqw .3cqw 0;background:var(--blue)}.what li:nth-child(n+3) i{background:#a9b8dc}
+.disk .map{position:absolute;left:5cqw;width:67cqw;top:18.4cqw}.disk .map img{height:auto}.disk .nums{left:75cqw;width:20cqw;top:18.4cqw}.disk .nums div{padding:1.13cqw 0}.disk .nums dd{font-size:2.1cqw}
 .dashboard .credit{left:34.6cqw;bottom:7.6cqw}
 
 .clips{position:absolute;left:0;right:0;top:18.6cqw;bottom:4.4cqw;display:grid;gap:.7cqw;grid-template-columns:repeat(6,1fr);grid-template-rows:1.3fr 1fr}
@@ -97,7 +101,7 @@ figcaption{margin-top:.9cqw;font-size:1.35cqw;font-weight:600;color:var(--sub)}
 .cover h1,.cover p,.contact>:not(.wall){z-index:2}.cover .show{top:8.6cqw;bottom:auto;font-size:2cqw;font-weight:700;color:#fff}.cover p{color:#c6d0e4}
 /* 장면이 열릴 때 본문이 살짝 떠오른다 */
 @keyframes rise{from{opacity:0;translate:0 1.2cqw}}
-section.on>:is(.head,.twin,.rooms,.shot,.flow,.nums,.clips,.said,.film,.slides,.quote,.phone,.talk,.words){animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+section.on>:is(.head,.map,.when,.what,.rooms,.shot,.flow,.nums,.clips,.said,.film,.slides,.quote,.phone,.talk,.words){animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
 section.on>:is(.rooms,.shot,.clips,.film,.slides,.quote,.phone){animation-delay:.12s}section.on>:is(.talk,.nums,.flow,.said){animation-delay:.24s}
 .full>img{position:absolute;inset:0}
 .holo>img{top:2.6cqw}.holo::after{background:linear-gradient(#050a16 6%,rgba(5,10,22,0) 14%,rgba(5,10,22,0) 56%,#050a16 80%)}
@@ -269,13 +273,19 @@ section.on>.pane{animation:rise .6s cubic-bezier(.2,.8,.2,1) .12s backwards}
   <p class="credit" style="left:45cqw">실제 알림톡 화면을 다시 그렸으며 신청자 정보는 예시입니다.</p>
 </section>
 
-<section class="tree">
+<section class="disk">
   <div class="case"><span><b>사례 4</b>엑셀 업무 자동화</span><a href="https://github.com/quirinal36/ExcelAutomation" target="_blank" rel="noopener">GitHub 저장소 열기</a></div>
-  <div class="head"><h2>TreeSize처럼, 엑셀로 용량 지도를 그렸습니다</h2><p>설치해서 쓰던 프로그램에서 아이디어를 얻어, 같은 드라이브를 엑셀 파일 하나로 정리했습니다.</p></div>
-  <div class="twin">
-    <figure><img src="assets/treesize.png" alt="폴더 크기를 네모 넓이로 보여 주는 TreeSize 화면"><figcaption>참고한 프로그램, TreeSize</figcaption></figure>
-    <figure><img src="assets/excel-disk-map.png" alt="엑셀에서 연 C 드라이브 용량 지도. Users 134.3GB, Program Files 40.0GB, Windows 38.3GB, ProgramData 29.9GB, 남은 공간 63.1GB"><figcaption>직접 만든 엑셀 용량 지도: 네모가 클수록 용량이 큽니다</figcaption></figure>
-  </div>
+  <div class="head"><h2>내 컴퓨터 용량을 엑셀 지도로 그렸습니다</h2><p>네모가 클수록 용량이 큽니다. 무엇이 공간을 차지하는지 엑셀 파일 하나로 확인합니다.</p></div>
+  <div class="map"><img src="assets/excel-disk-map.png" alt="엑셀에서 연 C 드라이브 용량 지도. Users 134.3GB, Program Files 40.0GB, Windows 38.3GB, ProgramData 29.9GB, 남은 공간 63.1GB"></div>
+  <dl class="nums"><div><dt>Program Files</dt><dd>40.0GB</dd></div><div><dt>가상 하드 디스크</dt><dd>22.3GB</dd></div><div><dt>WinSxS</dt><dd>17.2GB</dd></div><div><dt>Docker</dt><dd>12.5GB</dd></div><div><dt>uv 캐시</dt><dd>12.2GB</dd></div><div><dt>휴지통</dt><dd>8.0GB</dd></div></dl>
+</section>
+
+<section class="week">
+  <div class="case"><span><b>사례 4</b>엑셀 업무 자동화</span><a href="https://github.com/quirinal36/ExcelAutomation" target="_blank" rel="noopener">GitHub 저장소 열기</a></div>
+  <div class="head"><h2>1주일 컴퓨터 사용 패턴을 분석했습니다</h2><p>사용 시간의 60%가 엑셀과 메일이었습니다. 무엇부터 자동화할지 보입니다.</p></div>
+  <figure class="when"><h3>언제 썼나요</h3><div class="heat"><i></i><em>8</em><em>9</em><em>10</em><em>11</em><em>12</em><em>13</em><em>14</em><em>15</em><em>16</em><em>17</em><em>18</em><b>월</b><span style="background:#c1ccf0" title="월요일 8시: 11분"></span><span style="background:#405fc8" title="월요일 9시: 49분"></span><span style="background:#2c4dc2" title="월요일 10시: 55분"></span><span style="background:#4764ca" title="월요일 11시: 47분"></span><span style="background:#dce3f8" title="월요일 12시: 3분"></span><span style="background:#3d5cc7" title="월요일 13시: 50분"></span><span style="background:#4a67cb" title="월요일 14시: 46분"></span><span style="background:#516dce" title="월요일 15시: 44분"></span><span style="background:#5873d0" title="월요일 16시: 42분"></span><span style="background:#2c4dc2" title="월요일 17시: 55분"></span><span style="background:#a6b5e7" title="월요일 18시: 19분"></span><b>화</b><span style="background:#a6b5e7" title="화요일 8시: 19분"></span><span style="background:#3353c4" title="화요일 9시: 53분"></span><span style="background:#2c4dc2" title="화요일 10시: 55분"></span><span style="background:#5f79d2" title="화요일 11시: 40분"></span><span style="background:#f4f6fa" title="화요일 12시: 0분"></span><span style="background:#738ad8" title="화요일 13시: 34분"></span><span style="background:#3353c4" title="화요일 14시: 53분"></span><span style="background:#5570cf" title="화요일 15시: 43분"></span><span style="background:#4462c9" title="화요일 16시: 48분"></span><span style="background:#738ad8" title="화요일 17시: 34분"></span><span style="background:#f4f6fa" title="화요일 18시: 0분"></span><b>수</b><span style="background:#9fafe5" title="수요일 8시: 21분"></span><span style="background:#4462c9" title="수요일 9시: 48분"></span><span style="background:#3353c4" title="수요일 10시: 53분"></span><span style="background:#3d5cc7" title="수요일 11시: 50분"></span><span style="background:#f4f6fa" title="수요일 12시: 0분"></span><span style="background:#6981d5" title="수요일 13시: 37분"></span><span style="background:#3959c6" title="수요일 14시: 51분"></span><span style="background:#4462c9" title="수요일 15시: 48분"></span><span style="background:#5f79d2" title="수요일 16시: 40분"></span><span style="background:#3959c6" title="수요일 17시: 51분"></span><span style="background:#f4f6fa" title="수요일 18시: 0분"></span><b>목</b><span style="background:#8ea1e0" title="목요일 8시: 26분"></span><span style="background:#2c4dc2" title="목요일 9시: 55분"></span><span style="background:#3353c4" title="목요일 10시: 53분"></span><span style="background:#3959c6" title="목요일 11시: 51분"></span><span style="background:#f4f6fa" title="목요일 12시: 0분"></span><span style="background:#4a67cb" title="목요일 13시: 46분"></span><span style="background:#3353c4" title="목요일 14시: 53분"></span><span style="background:#5570cf" title="목요일 15시: 43분"></span><span style="background:#2f50c3" title="목요일 16시: 54분"></span><span style="background:#a2b2e6" title="목요일 17시: 20분"></span><span style="background:#f4f6fa" title="목요일 18시: 0분"></span><b>금</b><span style="background:#f4f6fa" title="금요일 8시: 0분"></span><span style="background:#294bc1" title="금요일 9시: 56분"></span><span style="background:#2245bf" title="금요일 10시: 58분"></span><span style="background:#2245bf" title="금요일 11시: 58분"></span><span style="background:#d2dbf5" title="금요일 12시: 6분"></span><span style="background:#405fc8" title="금요일 13시: 49분"></span><span style="background:#1b3fbd" title="금요일 14시: 60분"></span><span style="background:#4462c9" title="금요일 15시: 48분"></span><span style="background:#4e6acc" title="금요일 16시: 45분"></span><span style="background:#1e42be" title="금요일 17시: 59분"></span><span style="background:#a2b2e6" title="금요일 18시: 20분"></span></div><figcaption><span>0분</span><i></i><span>60분</span></figcaption></figure>
+  <figure class="what"><h3>무엇을 썼나요</h3><ul><li title="엑셀: 635분"><span>엑셀</span><b>10.6시간</b><i style="width:100.0%"></i></li><li title="아웃룩 메일: 611분"><span>아웃룩 메일</span><b>10.2시간</b><i style="width:96.2%"></i></li><li title="영업관리 ERP: 345분"><span>영업관리 ERP</span><b>5.8시간</b><i style="width:54.3%"></i></li><li title="팀즈: 200분"><span>팀즈</span><b>3.3시간</b><i style="width:31.5%"></i></li><li title="크롬: 103분"><span>크롬</span><b>1.7시간</b><i style="width:16.2%"></i></li><li title="그 외: 165분"><span>그 외</span><b>2.8시간</b><i style="width:26.0%"></i></li></ul></figure>
+  <p class="credit">실습용으로 만든 가상 사용 기록입니다. 월요일부터 금요일까지 34.3시간을 분석했습니다.</p>
 </section>
 
 <section class="dashboard">
@@ -331,7 +341,7 @@ section.on>.pane{animation:rise .6s cubic-bezier(.2,.8,.2,1) .12s backwards}
     <li><a data-case="사례 1" href="#"><video src="assets/house-orbit.mp4" poster="assets/house-orbit.jpg" muted loop playsinline aria-hidden="true"></video><b>3D 공간 모델링</b><span>집을 돌려 보고 안을 걸었습니다</span></a></li>
     <li><a data-case="사례 2" href="#"><video src="assets/recap-sns.mp4" poster="assets/recap-sns.jpg" muted loop playsinline aria-hidden="true"></video><b>SNS 발행 자동화</b><span>시트에 체크해 글을 예약했습니다</span></a></li>
     <li><a data-case="사례 3" href="#"><video src="assets/recap-room.mp4" poster="assets/recap-room.jpg" muted loop playsinline aria-hidden="true"></video><b>예약과 행정 업무</b><span>견적서, 세금계산서, 알림톡을 이었습니다</span></a></li>
-    <li><a data-case="사례 4" href="#"><video src="assets/recap-excel.mp4" poster="assets/recap-excel.jpg" muted loop playsinline aria-hidden="true"></video><b>엑셀 업무 자동화</b><span>용량 지도와 매출 대시보드를 보았습니다</span></a></li>
+    <li><a data-case="사례 4" href="#"><video src="assets/recap-excel.mp4" poster="assets/recap-excel.jpg" muted loop playsinline aria-hidden="true"></video><b>엑셀 업무 자동화</b><span>용량, 사용 패턴, 매출을 한눈에 보았습니다</span></a></li>
     <li><a data-case="사례 5" href="#"><video src="assets/motion-iso.mp4" poster="assets/motion-iso.jpg" muted loop playsinline aria-hidden="true"></video><b>모션그래픽 영상</b><span>글로 적은 장면이 영상이 되었습니다</span></a></li>
     <li><a data-case="사례 6" href="#"><video src="assets/expo-transition.mp4" poster="assets/expo-transition.jpg" muted loop playsinline aria-hidden="true"></video><b>발표 슬라이드</b><span>화면이 바뀌는 효과까지 만들었습니다</span></a></li>
   </ol>
