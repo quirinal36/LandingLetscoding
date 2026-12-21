@@ -36,3 +36,13 @@ await writeFile(path.join(destination, "index.html"), published);
     html.replaceAll('"assets/', '"/why-vibe-coding/assets/').replace('"fonts/fonts.css"', '"/why-vibe-coding/fonts.css"'),
   );
 }
+
+// 마케팅 자동화 슬라이드(/marketing-automation). 글꼴은 쇼케이스가 만든 fonts.css를 같이 쓴다.
+{
+  const html = await readFile("output/marketing-automation/index.html", "utf8");
+  await mkdir("public/marketing-automation", { recursive: true });
+  await writeFile(
+    "public/marketing-automation/index.html",
+    html.replace('"../why-vibe-coding/fonts/fonts.css"', '"/why-vibe-coding/fonts.css"'),
+  );
+}

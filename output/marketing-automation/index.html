@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마케팅 자동화 · 블로그와 SNS</title>
+<link rel="stylesheet" href="../why-vibe-coding/fonts/fonts.css">
+<style>
+/* 길이 단위 cqw는 슬라이드 너비의 1%다. 조작: 오른쪽/왼쪽 화살표, 스페이스, 클릭, F(전체 화면).
+   지금은 3쪽과 4쪽만 있다. 앞쪽을 더하면 <main data-first>를 그만큼 줄인다.
+   쪽마다 순서 카드 화면과 흐름도 화면(section data-more)이 한 쌍이다. */
+@page{size:1280px 720px;margin:0}
+:root{--ink:#131a2b;--sub:#4c5870;--blue:#2350e8;--line:#d5dbe6;--pale:#eef2fb;--green:#0b7a5c;--mint:#e8f6f1}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#0b0f19;color:var(--ink);font-family:"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow:hidden}
+.deck{position:fixed;left:50%;top:50%;translate:-50% -50%;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:#fff}
+section{position:absolute;inset:0;background:#fff;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;overflow:hidden}
+section.on{opacity:1;visibility:visible;transition:opacity .35s}
+h2,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+em{font-style:normal;color:var(--blue)}
+.bar{position:absolute;z-index:9;left:0;bottom:0;height:.35cqw;background:var(--blue);transition:width .35s}
+.pg{position:absolute;right:.9cqw;bottom:1.1cqw;font-size:1.15cqw;font-weight:650;line-height:1;color:var(--sub);font-variant-numeric:tabular-nums}
+
+.topic{position:absolute;left:4cqw;top:3.4cqw;font-size:1.5cqw;font-weight:700}
+.topic b{color:var(--blue);font-weight:800;margin-right:.7cqw}
+.topic span{display:inline-block;margin-right:1.1cqw;padding:.3cqw .9cqw;border-radius:.5cqw;background:var(--blue);color:#fff;font-weight:800}
+.head{position:absolute;left:4cqw;right:4cqw;top:6.9cqw}
+.head h2{font-size:3.4cqw;font-weight:800;line-height:1.25;letter-spacing:-.03em}
+.head p{margin-top:.7cqw;font-size:1.7cqw;line-height:1.55;color:var(--sub)}
+
+/* 구간 띠와 순서 카드는 같은 여섯 칸 격자를 쓴다 */
+.zones,.flow{position:absolute;left:4cqw;right:4cqw;display:grid;grid-template-columns:repeat(6,1fr);column-gap:1.5cqw}
+.zones{top:16.4cqw;height:3.5cqw}
+.zones li{display:flex;align-items:center;gap:.7cqw;padding:0 1.1cqw;border-radius:.6cqw;font-size:1.3cqw;font-weight:700;white-space:nowrap}
+.zones .prep{color:var(--sub);background:#f1f3f7}
+.zones .on{color:#fff;background:var(--ink)}
+.zones .on::before,.zones .off::before{content:"";flex:none;width:.9cqw;height:.9cqw;border-radius:50%}
+.zones .on::before{background:#ffd24a}
+.zones .off{color:var(--green);background:var(--mint)}
+.zones .off::before{border:.18cqw solid var(--green)}
+.zones .drv{color:#fff;background:var(--blue)}
+.zones span{font-weight:500;opacity:.85}
+
+.flow{top:21cqw;height:20.4cqw}
+.flow li{position:relative;padding:1.1cqw 1.1cqw 0;border:1px solid var(--line);border-radius:.8cqw;background:#fff}
+.flow li+li::before{content:"";position:absolute;left:-1.18cqw;top:50%;width:.62cqw;height:.62cqw;border:solid var(--sub);border-width:.2cqw .2cqw 0 0;rotate:45deg;translate:0 -50%}
+.flow .who{display:inline-block;padding:.28cqw .7cqw;border-radius:2cqw;font-size:1.1cqw;font-weight:700;line-height:1.3;color:#fff;background:var(--ink)}
+.flow .ai{background:var(--pale);border-color:#c9d6fb}.flow .ai .who{background:var(--blue)}
+.flow .auto{background:var(--mint);border-color:#bfe3d6}.flow .auto .who{background:var(--green)}
+.flow strong{display:block;margin-top:.9cqw;font-size:1.65cqw;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.flow strong i{font-style:normal;color:var(--blue);margin-right:.35cqw}
+.flow .auto strong i{color:var(--green)}
+.flow p,.flow ul{margin-top:.7cqw;font-size:1.38cqw;line-height:1.5;color:var(--sub);text-wrap:pretty}
+.flow ul li{position:static;padding:0 0 0 .9cqw;border:0;border-radius:0;background:none;text-indent:-.9cqw}
+.flow ul li::before{content:"· ";position:static;border:0;rotate:none;translate:none;width:auto;height:auto}
+.flow q{quotes:none;color:var(--ink);font-weight:600}
+
+/* 4쪽: 마지막 칸에서 첫 칸으로 돌아가는 선 */
+.again{position:absolute;left:calc(4cqw + (92cqw - 7.5cqw)/12);right:calc(4cqw + (92cqw - 7.5cqw)/12);top:41.4cqw;height:2cqw;border:.16cqw dashed var(--blue);border-top:0;border-radius:0 0 1cqw 1cqw}
+.again::before{content:"";position:absolute;left:-.42cqw;top:.05cqw;width:.68cqw;height:.68cqw;border:solid var(--blue);border-width:.2cqw 0 0 .2cqw;rotate:45deg}
+.again span{position:absolute;left:50%;bottom:0;translate:-50% 50%;padding:0 1cqw;background:#fff;font-size:1.25cqw;font-weight:700;color:var(--blue);white-space:nowrap}
+
+.words{position:absolute;left:4cqw;right:4cqw;top:45.8cqw;display:grid;grid-template-columns:repeat(3,1fr);column-gap:2.4cqw;padding-top:1.2cqw;border-top:1px solid var(--line)}
+.words::before{content:"처음 듣는 말";position:absolute;left:0;top:-.85cqw;padding-right:1cqw;background:#fff;font-size:1.15cqw;font-weight:700;color:var(--sub)}
+.words dt{font-size:1.4cqw;font-weight:800}
+.words dt small{font-size:1.15cqw;font-weight:600;color:var(--sub);margin-left:.4cqw}
+.words dd{margin-top:.35cqw;font-size:1.25cqw;line-height:1.5;color:var(--sub)}
+
+/* 카드 화면과 흐름도 화면을 오가는 단추 */
+.view{position:absolute;z-index:3;right:4cqw;top:2.9cqw;display:flex;gap:.4cqw;padding:.3cqw;border-radius:2cqw;background:#f1f3f7}
+.view a{padding:.4cqw 1.1cqw;border-radius:2cqw;font-size:1.2cqw;font-weight:700;color:var(--sub);text-decoration:none}
+.view a.now{background:var(--ink);color:#fff}
+.view a:focus-visible{outline:.2cqw solid var(--blue);outline-offset:.2cqw}
+
+/* 흐름도: viewBox 10칸이 1cqw다 */
+.map{position:absolute;left:4cqw;top:16.2cqw;width:92cqw;height:auto;overflow:visible;font-size:13px;font-weight:650}
+.map text{fill:var(--ink)}
+.map .m{text-anchor:middle}
+.map .t{font-size:16px;font-weight:800}
+.map .big{font-size:20px;font-weight:800}
+.map .s{font-size:12.5px;font-weight:500;fill:var(--sub)}
+.map .box{fill:#fff;stroke:var(--line);stroke-width:1.2}
+.map .me .box{stroke:var(--ink)}
+.map .ai .box{fill:var(--pale);stroke:#c9d6fb}
+.map .auto .box{fill:var(--mint);stroke:#bfe3d6}
+.map .zone{fill:none;stroke-width:1.3;stroke-dasharray:5 4}
+.map .pc{stroke:var(--ink)}.map .net{stroke:var(--green)}
+.map .zl rect{fill:var(--ink)}.map .zl.g rect{fill:var(--green)}
+.map .zl text{fill:#fff;font-size:12.5px;font-weight:700}
+.map .ln{fill:none;stroke:var(--sub);stroke-width:1.6}
+.map .back{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-dasharray:5 4}
+.map .num circle{fill:var(--blue)}.map .num text{fill:#fff;font-size:11.5px;font-weight:800;text-anchor:middle}
+.map .cover{fill:#fff}
+.map .tick rect{fill:#fff;stroke:var(--blue);stroke-width:1.4}.map .tick path{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.map .next{fill:var(--blue);font-weight:700}
+.map .drive{fill:#f6f8ff;stroke:var(--blue);stroke-width:1.8}
+.map .dl rect{fill:var(--blue)}.map .dl path{fill:#fff}.map .dl text{fill:#fff;font-size:14px;font-weight:800}
+.map .gas .box{fill:#fff;stroke:var(--blue);stroke-width:1.8}
+.map .rule{fill:none;stroke:var(--line);stroke-width:1.2}
+.map .note{font-size:12.5px;font-weight:700;fill:var(--green)}
+</style>
+
+<main class="deck" data-first="3">
+
+<section>
+  <div class="topic"><span>마케팅 자동화</span><b>3</b>블로그 자동화</div>
+  <nav class="view"><a class="now" href="#3">순서 카드</a><a href="#3-2">흐름도</a></nav>
+  <div class="head"><h2>말로 부탁하면, AI가 <em>네이버 블로그</em>에 예약합니다</h2><p>AI가 사람처럼 네이버 글쓰기 화면을 열어, 글과 그림을 넣고 공개 시간까지 정해 둡니다.</p></div>
+  <ul class="zones">
+    <li class="prep" style="grid-column:1/4">글 준비</li>
+    <li class="on" style="grid-column:4/6">예약 걸기 <span>· 컴퓨터가 켜져 있어야 합니다</span></li>
+    <li class="off" style="grid-column:6/7">꺼도 됩니다</li>
+  </ul>
+  <ol class="flow">
+    <li><span class="who">내가 합니다</span><strong><i>1</i>글감을 건넵니다</strong><p>쓰고 싶은 이야기나 메모를 AI에게 줍니다.</p></li>
+    <li class="ai"><span class="who">AI가 합니다</span><strong><i>2</i>초안을 씁니다</strong><p>블로그 글 한 편과 본문에 넣을 그림 6장을 만듭니다.</p></li>
+    <li><span class="who">내가 합니다</span><strong><i>3</i>읽고 고칩니다</strong><p>사실이 맞는지, 내 말투인지 직접 확인합니다.</p></li>
+    <li><span class="who">내가 합니다</span><strong><i>4</i>말로 부탁합니다</strong><p><q>이 글, 월요일 아침 9시에 네이버 블로그에 예약해 줘.</q></p></li>
+    <li class="ai"><span class="who">AI가 합니다</span><strong><i>5</i>네이버에 예약합니다</strong><p>Aside 브라우저로 글쓰기 화면을 열어 글과 그림을 넣고 시간을 정합니다.</p></li>
+    <li class="auto"><span class="who">저절로 됩니다</span><strong><i>6</i>정한 시간에 공개됩니다</strong><p>네이버가 그 시간에 글을 공개합니다.</p></li>
+  </ol>
+  <dl class="words">
+    <div><dt>Aside 브라우저</dt><dd>AI가 사람 대신 누르고 글자를 넣어 주는 인터넷 창입니다. 내 컴퓨터에서 열립니다.</dd></div>
+    <div><dt>예약 발행</dt><dd>시간을 정해 두면 그때 글이 저절로 공개되는 네이버 블로그 기능입니다.</dd></div>
+    <div><dt>왜 컴퓨터가 켜져 있어야 하나요?</dt><dd>AI가 내 컴퓨터의 화면을 직접 움직이기 때문입니다. 예약을 걸고 나면 꺼도 됩니다.</dd></div>
+  </dl>
+</section>
+
+<section data-more>
+  <div class="topic"><span>마케팅 자동화</span><b>3</b>블로그 자동화</div>
+  <nav class="view"><a href="#3">순서 카드</a><a class="now" href="#3-2">흐름도</a></nav>
+  <div class="head"><h2>글은 <em>나 → AI → Aside 브라우저 → 네이버</em>로 건너갑니다</h2><p>동그라미 번호는 순서 카드의 번호와 같습니다.</p></div>
+  <svg class="map" viewBox="0 0 920 365" role="img" aria-label="블로그 자동화 흐름도. 내가 AI에게 글감을 건네면 AI가 초안을 돌려주고, 내가 읽고 고친 뒤 예약해 달라고 말한다. AI는 내 컴퓨터의 Aside 브라우저를 움직여 네이버 글쓰기 화면에 글과 그림을 넣고 시간을 정한다. 예약된 글은 정한 시간에 공개된다.">
+    <defs><marker id="bk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4c5870"/></marker><marker id="bb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2350e8"/></marker></defs>
+    <rect class="zone pc" x="352" y="34" width="330" height="298" rx="12"/>
+    <g class="zl"><rect x="366" y="22" width="290" height="24" rx="12"/><text x="511" y="38.5" class="m">내 컴퓨터 · 예약을 걸 때 켜져 있어야 합니다</text></g>
+    <rect class="zone net" x="712" y="34" width="208" height="298" rx="12"/>
+    <g class="zl g"><rect x="722" y="22" width="188" height="24" rx="12"/><text x="816" y="38.5" class="m">네이버 · 컴퓨터를 꺼도 됩니다</text></g>
+
+    <g class="me"><rect class="box" x="10" y="70" width="130" height="230" rx="8"/><text class="big m" x="75" y="106">나</text><text class="s m" x="75" y="127">글을 맡기는 사람</text><g class="num" transform="translate(31 215)"><circle r="9.5"/><text y="4">3</text></g><text x="45" y="219.5">읽고 고칩니다</text></g>
+
+    <path class="ln" d="M140 110H370" marker-end="url(#bk)"/><g class="num" transform="translate(212 95)"><circle r="9.5"/><text y="4">1</text></g><text x="226" y="99.5">글감 · 메모</text>
+    <path class="ln" d="M370 180H140" marker-end="url(#bk)"/><g class="num" transform="translate(180 165)"><circle r="9.5"/><text y="4">2</text></g><text x="194" y="169.5">초안 · 글 1편, 그림 6장</text>
+    <path class="ln" d="M140 250H370" marker-end="url(#bk)"/><g class="num" transform="translate(208 235)"><circle r="9.5"/><text y="4">4</text></g><text x="222" y="239.5">“예약해 줘”</text>
+
+    <g class="ai"><rect class="box" x="370" y="70" width="120" height="230" rx="8"/><text class="big m" x="430" y="106">AI</text><text class="s m" x="430" y="127">초안을 쓰고</text><text class="s m" x="430" y="144">부탁을 실행합니다</text></g>
+    <path class="ln" d="M490 250H550" marker-end="url(#bk)"/><g class="num" transform="translate(520 233)"><circle r="9.5"/><text y="4">5</text></g>
+    <g class="ai"><rect class="box" x="550" y="70" width="118" height="230" rx="8"/><text class="t m" x="609" y="103">Aside</text><text class="t m" x="609" y="123">브라우저</text><text class="s m" x="609" y="150">AI가 화면을</text><text class="s m" x="609" y="167">대신 움직여</text><text class="s m" x="609" y="184">글을 넣습니다</text></g>
+
+    <path class="ln" d="M668 102H731" marker-end="url(#bk)"/>
+    <g><rect class="box" x="731" y="70" width="170" height="64" rx="8"/><text class="t m" x="816" y="96">글쓰기 화면</text><text class="s m" x="816" y="117">글·그림 입력, 시간 지정</text></g>
+    <path class="ln" d="M816 134V166" marker-end="url(#bk)"/>
+    <g><rect class="box" x="731" y="166" width="170" height="44" rx="8"/><text class="t m" x="816" y="193.5">예약된 글</text></g>
+    <path class="ln" d="M816 210V256" marker-end="url(#bk)"/><g class="num" transform="translate(838 233)"><circle r="9.5"/><text y="4">6</text></g><text x="852" y="237.5">정한 시간</text>
+    <g class="auto"><rect class="box" x="731" y="256" width="170" height="44" rx="8"/><text class="t m" x="816" y="283.5">공개된 글</text></g>
+  </svg>
+</section>
+
+<section>
+  <div class="topic"><span>마케팅 자동화</span><b>4</b>SNS 자동화 · 인스타그램 · 쓰레드 · 유튜브 쇼츠</div>
+  <nav class="view"><a class="now" href="#4">순서 카드</a><a href="#4-2">흐름도</a></nav>
+  <div class="head"><h2>표에 <em>체크</em>하면, 세 곳에 시간 맞춰 올라갑니다</h2><p>글 한 편을 나눈 재료와 표를 <em>구글 드라이브 「마케팅 자동화」 폴더</em> 한곳에 모아 둡니다.</p></div>
+  <ul class="zones">
+    <li class="prep" style="grid-column:1/2">내 컴퓨터</li>
+    <li class="drv" style="grid-column:2/5">구글 드라이브 <span>· 「마케팅 자동화」 폴더 안에서</span></li>
+    <li class="off" style="grid-column:5/7">체크한 뒤에는 컴퓨터를 꺼도 됩니다</li>
+  </ul>
+  <ol class="flow">
+    <li><span class="who">내가 합니다</span><strong><i>1</i>글 한 편을 고릅니다</strong><p>블로그에 올린 글이 재료가 됩니다.</p></li>
+    <li class="ai"><span class="who">AI가 합니다</span><strong><i>2</i>세 가지로 나눕니다</strong><ul><li>인스타그램 카드 7장</li><li>쓰레드 글 3개</li><li>쇼츠 영상 1편</li></ul><p>구글 드라이브에 넣어 둡니다.</p></li>
+    <li><span class="who">내가 합니다</span><strong><i>3</i>표에서 체크합니다</strong><p>구글 드라이브의 표에서 읽어 보고, 괜찮으면 승인 칸에 체크합니다.</p></li>
+    <li class="auto"><span class="who">저절로 됩니다</span><strong><i>4</i>앱스 스크립트가 예약합니다</strong><p>표에 붙여 둔 자동 프로그램이 체크된 것만 예약 서비스로 보냅니다.</p></li>
+    <li class="auto"><span class="who">저절로 됩니다</span><strong><i>5</i>정한 시간에 올라갑니다</strong><p>예약 서비스가 인스타그램, 쓰레드, 유튜브에 올립니다.</p></li>
+    <li class="auto"><span class="who">저절로 됩니다</span><strong><i>6</i>결과가 표에 적힙니다</strong><p>앱스 스크립트가 게시물 주소와 오류를 표에 적어 둡니다.</p></li>
+  </ol>
+  <div class="again"><span>반응을 보고 다음 글을 고릅니다</span></div>
+  <dl class="words">
+    <div><dt>구글 드라이브</dt><dd>인터넷에 있는 내 보관함입니다. 「마케팅 자동화」 폴더에 표와 그림, 영상을 모아 둡니다.</dd></div>
+    <div><dt>앱스 스크립트</dt><dd>구글 드라이브의 표에 붙여 두는 작은 자동 프로그램입니다. 체크를 알아채고 예약을 겁니다.</dd></div>
+    <div><dt>예약 서비스 <small>Buffer</small></dt><dd>여러 SNS에 정한 시간에 대신 올려 주는 인터넷 서비스입니다.</dd></div>
+  </dl>
+</section>
+
+<section data-more>
+  <div class="topic"><span>마케팅 자동화</span><b>4</b>SNS 자동화 · 인스타그램 · 쓰레드 · 유튜브 쇼츠</div>
+  <nav class="view"><a href="#4">순서 카드</a><a class="now" href="#4-2">흐름도</a></nav>
+  <div class="head"><h2><em>구글 드라이브</em> 안에서 <em>앱스 스크립트</em>가 예약을 겁니다</h2><p>동그라미 번호는 순서 카드의 번호와 같습니다.</p></div>
+  <svg class="map" viewBox="0 0 920 365" role="img" aria-label="SNS 자동화 흐름도. 내 컴퓨터에서 글 한 편을 AI가 인스타그램 카드 7장, 쓰레드 글 3개, 쇼츠 영상 1편으로 나눠 구글 드라이브의 마케팅 자동화 폴더에 넣는다. 같은 폴더의 표에서 내가 승인을 체크하면, 표에 붙여 둔 앱스 스크립트가 체크를 알아채고 글, 그림, 영상을 예약 서비스 Buffer로 보낸다. Buffer는 정한 시간에 인스타그램, 쓰레드, 유튜브 쇼츠에 올린다. 앱스 스크립트는 15분마다 결과를 확인해 주소와 오류를 표에 적는다. 반응을 보고 다음 글을 고른다.">
+    <defs><marker id="sk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4c5870"/></marker><marker id="sb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2350e8"/></marker></defs>
+    <rect class="drive" x="190" y="34" width="486" height="298" rx="12"/>
+    <g class="dl"><rect x="204" y="18" width="318" height="30" rx="15"/><path d="M218 27h6l2 2.5h8v10h-16z"/><text x="242" y="38">구글 드라이브 · 「마케팅 자동화」 폴더</text></g>
+    <text class="note m" x="433" y="316">구글 드라이브는 인터넷에 있어서, 체크한 뒤에는 내 컴퓨터를 꺼도 됩니다.</text>
+
+    <text class="s m" x="86" y="134">내 컴퓨터에서</text>
+    <g class="me"><rect class="box" x="8" y="147" width="80" height="56" rx="8"/><text class="t m" x="48" y="172">글 한 편</text><text class="s m" x="48" y="190">블로그 글</text></g><g class="num" transform="translate(10 149)"><circle r="9.5"/><text y="4">1</text></g>
+    <path class="ln" d="M88 175H108" marker-end="url(#sk)"/>
+    <g class="ai"><rect class="box" x="108" y="147" width="56" height="56" rx="8"/><text class="big m" x="136" y="182">AI</text></g><g class="num" transform="translate(110 149)"><circle r="9.5"/><text y="4">2</text></g>
+    <path class="ln" d="M164 175C185.0 175 185.0 110 206 110" marker-end="url(#sk)"/><path class="ln" d="M164 175H206" marker-end="url(#sk)"/><path class="ln" d="M164 175C185.0 175 185.0 240 206 240" marker-end="url(#sk)"/>
+    <text class="s m" x="258" y="76">03_콘텐츠제작 폴더</text>
+    <g class="ai"><rect class="box" x="206" y="87" width="104" height="46" rx="8"/><text class="m" x="258" y="108">인스타그램</text><text class="s m" x="258" y="124">카드 7장</text></g><g class="ai"><rect class="box" x="206" y="152" width="104" height="46" rx="8"/><text class="m" x="258" y="173">쓰레드</text><text class="s m" x="258" y="189">글 3개</text></g><g class="ai"><rect class="box" x="206" y="217" width="104" height="46" rx="8"/><text class="m" x="258" y="238">쇼츠</text><text class="s m" x="258" y="254">영상 1편</text></g>
+    <path class="ln" d="M310 110H344" marker-end="url(#sk)"/><path class="ln" d="M310 175H344" marker-end="url(#sk)"/><path class="ln" d="M310 240H344" marker-end="url(#sk)"/>
+
+    <g class="me"><rect class="box" x="344" y="62" width="108" height="216" rx="8"/><text class="t" x="356" y="86">표</text><text class="s" x="376" y="86">관리 시트</text><g class="tick"><rect x="358" y="101" width="18" height="18" rx="3"/><path d="M362 110l3.5 4 6.5-8"/></g><text x="384" y="114.5">승인</text><g class="tick"><rect x="358" y="166" width="18" height="18" rx="3"/><path d="M362 175l3.5 4 6.5-8"/></g><text x="384" y="179.5">승인</text><g class="tick"><rect x="358" y="231" width="18" height="18" rx="3"/><path d="M362 240l3.5 4 6.5-8"/></g><text x="384" y="244.5">승인</text><g class="num" transform="translate(368 262)"><circle r="9.5"/><text y="4">3</text></g><text x="382" y="266.5">내가 체크</text></g>
+    <path class="ln" d="M452 140H488" marker-end="url(#sk)"/>
+    <path class="ln" d="M488 215H452" marker-end="url(#sk)"/>
+
+    <g class="gas"><rect class="box" x="488" y="62" width="172" height="216" rx="8"/><text class="t m" x="574" y="87">앱스 스크립트</text><text class="s m" x="574" y="105">표에 붙여 둔 자동 프로그램</text><path class="rule" d="M502 117H646"/>
+      <g class="num" transform="translate(512 140)"><circle r="9.5"/><text y="4">4</text></g><text x="527" y="144.5">체크를 알아챕니다</text><text class="s" x="502" y="163">글·그림·영상을 꺼내</text><text class="s" x="502" y="180">예약 서비스로 보냅니다</text>
+      <g class="num" transform="translate(512 215)"><circle r="9.5"/><text y="4">6</text></g><text x="527" y="219.5">결과를 적습니다</text><text class="s" x="502" y="238">15분마다 확인해</text><text class="s" x="502" y="255">주소·오류를 표에 기록</text></g>
+    <path class="ln" d="M660 140H708" marker-end="url(#sk)"/>
+    <path class="ln" d="M708 215H660" marker-end="url(#sk)"/>
+
+    <g class="auto"><rect class="box" x="708" y="105" width="92" height="140" rx="8"/><text class="m" x="754" y="130" style="font-size:14.5px;font-weight:800">예약 서비스</text><text class="s m" x="754" y="147">Buffer</text><path class="rule" d="M720 159H788" style="stroke:#bfe3d6"/><text class="m" x="754" y="183">정한 시간에</text><text class="s m" x="754" y="202">세 곳에</text><text class="s m" x="754" y="219">올립니다</text></g><g class="num" transform="translate(710 107)"><circle r="9.5"/><text y="4">5</text></g>
+    <path class="ln" d="M800 175C816.0 175 816.0 110 832 110" marker-end="url(#sk)"/><path class="ln" d="M800 175H832" marker-end="url(#sk)"/><path class="ln" d="M800 175C816.0 175 816.0 240 832 240" marker-end="url(#sk)"/>
+    <g class="auto"><rect class="box" x="832" y="87" width="88" height="46" rx="8"/><text class="m" x="876" y="114.5">인스타그램</text></g><g class="auto"><rect class="box" x="832" y="152" width="88" height="46" rx="8"/><text class="m" x="876" y="179.5">쓰레드</text></g><g class="auto"><rect class="box" x="832" y="217" width="88" height="46" rx="8"/><text class="m" x="876" y="244.5">유튜브 쇼츠</text></g>
+
+    <path class="back" d="M876 263V350H48V203" marker-end="url(#sb)"/><rect class="cover" x="358" y="340" width="200" height="20"/><text class="next m" x="458" y="354.5">반응을 보고 다음 글을 고릅니다</text>
+  </svg>
+</section>
+
+<div class="bar"></div>
+</main>
+
+<script>
+(() => {
+  const deck = document.querySelector(".deck"), slides = [...deck.querySelectorAll("section")], bar = deck.querySelector(".bar");
+  const first = +deck.dataset.first || 1; // 주소의 #번호와 쪽 번호가 이 수부터 시작한다
+  // data-more 가 붙은 화면은 앞 화면과 같은 쪽이다(흐름도). 주소는 #3, #3-2 처럼 쓴다.
+  let page = first - 1, part = 1;
+  const ids = slides.map(s => {
+    "more" in s.dataset ? part++ : (page++, part = 1);
+    const n = document.createElement("span"); n.className = "pg"; n.textContent = page; s.append(n);
+    return part > 1 ? `${page}-${part}` : `${page}`;
+  });
+  let cur = -1;
+  function go(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === cur) return;
+    cur = n;
+    slides.forEach((s, i) => { s.classList.toggle("on", i === n); s.inert = i !== n; });
+    bar.style.width = (n + 1) / slides.length * 100 + "%";
+    history.replaceState(null, "", "#" + ids[n]);
+  }
+  addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || (e.key === "Enter" && e.target.closest?.("a"))) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) go(cur + 1);
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) go(cur - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(slides.length - 1);
+    else if (e.key.toLowerCase() === "f" || e.code === "KeyF") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    else return;
+    e.preventDefault();
+  });
+  deck.addEventListener("click", e => { if (e.target.closest("a")) return; const b = deck.getBoundingClientRect(); go(cur + (e.clientX < b.left + b.width * .12 ? -1 : 1)); });
+  const fromHash = () => go(Math.max(0, ids.indexOf(location.hash.slice(1))));
+  addEventListener("hashchange", fromHash);
+  fromHash();
+})();
+</script>
+</html>
