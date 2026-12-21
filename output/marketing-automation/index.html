@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../why-vibe-coding/fonts/fonts.css">
 <style>
 /* 길이 단위 cqw는 슬라이드 너비의 1%다. 조작: 오른쪽/왼쪽 화살표, 스페이스, 클릭, F(전체 화면).
-   쪽 번호는 section 의 data-page 다. 1쪽은 Part 1(화면 네 개), 2쪽은 아직 없다.
+   쪽 번호는 section 의 data-page 다. 1쪽은 Part 1(화면 네 개), 2쪽과 6쪽은 아직 없다.
    쪽마다 순서 카드 화면과 흐름도 화면(section data-more)이 한 쌍이다. */
 @page{size:1280px 720px;margin:0}
 :root{--ink:#131a2b;--sub:#4c5870;--blue:#2350e8;--line:#d5dbe6;--pale:#eef2fb;--green:#0b7a5c;--mint:#e8f6f1}
@@ -134,6 +134,10 @@ em{font-style:normal;color:var(--blue)}
 .scrollv p strong{display:block;font-size:1.7cqw;font-weight:800;color:var(--ink);letter-spacing:-.02em}
 .scrollv ul{display:grid;grid-template-columns:repeat(3,auto);gap:.5cqw .6cqw}
 .scrollv li{padding:.4cqw .9cqw;border-radius:2cqw;background:#fff;font-size:1.15cqw;font-weight:650;white-space:nowrap}
+
+/* 5쪽 */
+.map .zl.b rect{fill:var(--blue)}
+.map .pre rect{fill:#fff;stroke:var(--ink);stroke-width:1.2}.map .pre text{font-size:12.5px;font-weight:700}
 </style>
 
 <main class="deck">
@@ -350,6 +354,66 @@ em{font-style:normal;color:var(--blue)}
     <g class="auto"><rect class="box" x="832" y="87" width="88" height="46" rx="8"/><text class="m" x="876" y="114.5">인스타그램</text></g><g class="auto"><rect class="box" x="832" y="152" width="88" height="46" rx="8"/><text class="m" x="876" y="179.5">쓰레드</text></g><g class="auto"><rect class="box" x="832" y="217" width="88" height="46" rx="8"/><text class="m" x="876" y="244.5">유튜브 쇼츠</text></g>
 
     <path class="back" d="M876 263V350H48V203" marker-end="url(#sb)"/><rect class="cover" x="358" y="340" width="200" height="20"/><text class="next m" x="458" y="354.5">반응을 보고 다음 글을 고릅니다</text>
+  </svg>
+</section>
+
+<section data-page="5">
+  <div class="topic"><span>마케팅 자동화</span><b>5</b>문자 · 카카오 자동화</div>
+  <nav class="view"><a class="now" href="#5">순서 카드</a><a href="#5-2">흐름도</a></nav>
+  <div class="head"><h2>문의가 들어오면, <em>문자와 카카오톡</em>이 저절로 나갑니다</h2><p>홈페이지가 발송 서비스 솔라피(Solapi)에 부탁하면, 솔라피가 문자와 알림톡을 대신 보냅니다.</p></div>
+  <ul class="zones">
+    <li class="prep" style="grid-column:1/5">처음 한 번만 준비합니다</li>
+    <li class="off" style="grid-column:5/7">그 뒤로는 저절로 나갑니다</li>
+  </ul>
+  <ol class="flow">
+    <li><span class="who">내가 합니다</span><strong><i>1</i>솔라피에 가입합니다</strong><p>발신 번호를 등록하고 요금을 충전해 둡니다.</p></li>
+    <li><span class="who">내가 합니다</span><strong><i>2</i>카카오 채널을 엽니다</strong><p>카카오톡 채널을 만들어 솔라피에 연결합니다.</p></li>
+    <li><span class="who">내가 합니다</span><strong><i>3</i>알림톡 문구를 정합니다</strong><p>보낼 문구(템플릿)를 써서 카카오 검수를 받습니다.</p></li>
+    <li class="ai"><span class="who">AI가 합니다</span><strong><i>4</i>홈페이지에 연결합니다</strong><p><q>문의가 오면 알림톡을 보내 줘.</q> 솔라피 열쇠는 비밀 값으로 넣습니다.</p></li>
+    <li class="auto"><span class="who">저절로 됩니다</span><strong><i>5</i>문의가 저장됩니다</strong><p>방문자가 동의하고 남긴 문의가 DB에 쌓입니다.</p></li>
+    <li class="auto"><span class="who">저절로 됩니다</span><strong><i>6</i>문자·알림톡이 나갑니다</strong><p>고객에게는 접수 안내, 담당자에게는 새 문의 알림이 갑니다.</p></li>
+  </ol>
+  <dl class="words">
+    <div><dt>솔라피 <small>Solapi</small></dt><dd>문자와 알림톡을 대신 보내 주는 서비스입니다. 4쪽의 Buffer처럼 중간에서 일하고, 한 통마다 요금을 받습니다.</dd></div>
+    <div><dt>알림톡</dt><dd>카카오톡으로 가는 안내 메시지입니다. 미리 검수받은 문구(템플릿)만 보낼 수 있습니다.</dd></div>
+    <div><dt>API 키</dt><dd>홈페이지가 솔라피에 내는 열쇠입니다. GitHub에 올리지 않고 비밀 값으로 넣습니다.</dd></div>
+  </dl>
+</section>
+
+<section data-more>
+  <div class="topic"><span>마케팅 자동화</span><b>5</b>문자 · 카카오 자동화</div>
+  <nav class="view"><a href="#5">순서 카드</a><a class="now" href="#5-2">흐름도</a></nav>
+  <div class="head"><h2>홈페이지가 <em>솔라피</em>에 부탁하면, 문자와 알림톡이 나갑니다</h2><p>동그라미 번호는 순서 카드의 번호와 같습니다.</p></div>
+  <svg class="map" viewBox="0 0 920 365" role="img" aria-label="문자와 카카오 자동화 흐름도. 방문자가 홈페이지 문의 폼에 이름과 연락처를 남기고 동의하면 문의가 Supabase DB에 저장된다. 홈페이지는 API 키를 내고 발송 서비스 솔라피에 부탁한다. 솔라피는 카카오 알림톡으로 고객에게 접수 안내를, 문자로 담당자에게 새 문의 알림을 보낸다. 알림톡을 쓰려면 카카오 채널을 열고 템플릿 검수를 받아 둔다. 솔라피에는 가입하고 발신 번호를 등록한 뒤 요금을 충전해 둔다.">
+    <defs><marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4c5870"/></marker></defs>
+    <rect class="drive" x="118" y="34" width="254" height="298" rx="12"/>
+    <g class="zl b"><rect x="130" y="22" width="230" height="24" rx="12"/><text x="245" y="38.5" class="m">내 홈페이지 · Part 1에서 만든 것</text></g>
+
+    <g class="me"><rect class="box" x="0" y="105" width="92" height="56" rx="8"/><text class="t m" x="46" y="130">방문자</text><text class="s m" x="46" y="148">문의를 남깁니다</text></g>
+    <path class="ln" d="M92 133H134" marker-end="url(#mk)"/>
+    <g class="me"><rect class="box" x="134" y="92" width="222" height="82" rx="8"/><text class="t m" x="245" y="126">문의 폼</text><text class="s m" x="245" y="147">이름 · 연락처 · 개인정보 동의</text></g>
+    <path class="ln" d="M245 174V215" marker-end="url(#mk)"/><g class="num" transform="translate(265 194)"><circle r="9.5"/><text y="4">5</text></g><text x="279" y="198.5">저장</text>
+    <g class="ai"><path class="box" d="M190 226a55 9 0 0 0 110 0a55 9 0 0 0 -110 0v62a55 9 0 0 0 110 0v-62"/><text class="t m" x="245" y="262">DB</text><text class="s m" x="245" y="280">Supabase</text></g>
+    <text class="s m" x="245" y="320">문의 내용이 쌓입니다</text>
+
+    <path class="ln" d="M356 133H470" marker-end="url(#mk)"/><g class="num" transform="translate(392 115)"><circle r="9.5"/><text y="4">4</text></g><text x="406" y="119.5">API 키</text><text class="s m" x="421" y="152">열쇠를 내고 부탁</text>
+
+    <g class="gas"><rect class="box" x="470" y="62" width="176" height="180" rx="8"/><text class="t m" x="558" y="87">솔라피</text><text class="s m" x="558" y="105">Solapi · 발송 서비스</text><path class="rule" d="M484 117H632"/>
+      <g class="num" transform="translate(494 140)"><circle r="9.5"/><text y="4">1</text></g><text x="509" y="144.5">가입 · 번호 등록</text><text class="s" x="484" y="163">발신 번호를 등록하고</text><text class="s" x="484" y="180">요금을 충전합니다</text>
+      <g class="num" transform="translate(494 208)"><circle r="9.5"/><text y="4">6</text></g><text x="509" y="212.5">대신 보냅니다</text><text class="s" x="484" y="231">한 통마다 요금이 나갑니다</text></g>
+
+    <path class="ln" d="M646 152C670 152 670 100 694 100" marker-end="url(#mk)"/>
+    <path class="ln" d="M646 152C670 152 670 220 694 220" marker-end="url(#mk)"/>
+    <g class="pre"><rect x="646" y="20" width="106" height="26" rx="13"/><text class="m" x="709" y="37.5">채널 개설</text><path class="ln" d="M716 46V70"/></g><g class="num" transform="translate(661 33)"><circle r="9.5"/><text y="4">2</text></g>
+    <g class="pre"><rect x="760" y="20" width="120" height="26" rx="13"/><text class="m" x="830" y="37.5">템플릿 검수</text><path class="ln" d="M786 46V70"/></g><g class="num" transform="translate(775 33)"><circle r="9.5"/><text y="4">3</text></g>
+    <g class="auto"><rect class="box" x="694" y="70" width="112" height="60" rx="8"/><text class="t m" x="750" y="96">알림톡</text><text class="s m" x="750" y="115">카카오톡 안내</text></g>
+    <g class="auto"><rect class="box" x="694" y="190" width="112" height="60" rx="8"/><text class="t m" x="750" y="216">문자</text><text class="s m" x="750" y="235">SMS</text></g>
+    <path class="ln" d="M806 100H840" marker-end="url(#mk)"/>
+    <path class="ln" d="M806 220H840" marker-end="url(#mk)"/>
+    <g class="me"><rect class="box" x="840" y="70" width="80" height="60" rx="8"/><text class="t m" x="880" y="96">고객</text><text class="s m" x="880" y="115">접수 안내</text></g>
+    <g class="me"><rect class="box" x="840" y="190" width="80" height="60" rx="8"/><text class="t m" x="880" y="216">담당자</text><text class="s m" x="880" y="235">새 문의 알림</text></g>
+    <text class="note m" x="670" y="300">알림톡은 검수받은 문구만 보낼 수 있습니다.</text>
+    <text class="note m" x="670" y="320">한 통에 알림톡 15원쯤, 문자 45원쯤 듭니다.</text>
   </svg>
 </section>
 
