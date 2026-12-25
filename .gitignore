@@ -76,3 +76,10 @@ MYPROBLEM.md
 
 /output/**
 /tmp/**
+
+# 로컬에만 두는 작업 자료 (공개 저장소에 올리지 않는다)
+/.codex-attachments/
+/_workspace/
+/20260813172935-*.pdf
+/blog_.txt
+/slide[0-9]*.xml
