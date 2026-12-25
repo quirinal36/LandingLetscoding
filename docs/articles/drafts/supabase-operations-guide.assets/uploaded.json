@@ -1,0 +1,18 @@
+{
+  "fig1.png": {
+    "sha256": "0f57e8f8c5bb7337362b941886f184b42a0e9ae7584953517d2d0d398b1048ad",
+    "url": "https://iehtekdjptleftpxnxng.supabase.co/storage/v1/object/public/image-assets/content/75ef0944-d94d-4603-a089-f763129d13d3/ea28e47e-6ad1-4305-bcfc-aa5334863d01.png"
+  },
+  "fig2.png": {
+    "sha256": "20aa62717b177955f47e12142f36f8724d7fd9f037c39bd59d28b85729581ba7",
+    "url": "https://iehtekdjptleftpxnxng.supabase.co/storage/v1/object/public/image-assets/content/75ef0944-d94d-4603-a089-f763129d13d3/c90accf4-60fe-4b8f-a52c-6c9d2cfe8ebd.png"
+  },
+  "fig3.png": {
+    "sha256": "960586b6648c2064517c245c8263be4f8e32fc38ebbfe45d9e8bfc401ba7ef60",
+    "url": "https://iehtekdjptleftpxnxng.supabase.co/storage/v1/object/public/image-assets/content/75ef0944-d94d-4603-a089-f763129d13d3/d5d795aa-dbea-4a9c-bb91-eee9e5502fdf.png"
+  },
+  "cover.png": {
+    "sha256": "1f8b7776f6d9375c3ba5377e1c978100df110549d4e7e120e7d74892594f5352",
+    "url": "https://iehtekdjptleftpxnxng.supabase.co/storage/v1/object/public/image-assets/content/75ef0944-d94d-4603-a089-f763129d13d3/dfbedc39-08fb-4efb-9bc6-f2b01020ef90.png"
+  }
+}
