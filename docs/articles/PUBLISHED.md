@@ -24,6 +24,36 @@
 
 표지와 도표는 각 `drafts/<slug>.assets/`의 HTML을 렌더한 것이다. 비로그인 모바일과 데스크톱 화면에서 제목, 이미지와 대체 텍스트, 글 사이 링크를 확인했고 정보 목록, RSS, 사이트맵에 네 편이 모두 나온다.
 
+## 2026-12-22
+
+### 제조업 ERP 바이브코딩 첫 수업
+
+[우리 회사 ERP를 직접 만들고 싶어 바이브코딩을 배우러 온 세 사람](https://www.letscoding.kr/blog/manufacturing-erp-first-lesson)을 이형구 원장 칼럼으로 발행했다. 표지를 세 사람의 뒷모습을 담은 실사풍 이미지로 교체하고 [원고](drafts/manufacturing-erp-first-lesson.md)에 학원 실습실을 참고해 AI로 재구성했음을 밝혔다. [표지 원본과 웹용 파일](drafts/manufacturing-erp-first-lesson.assets/) 및 [제작 기록](drafts/manufacturing-erp-first-lesson.images.md)을 보관했다.
+
+바이브코딩을 설명하는 문단 다음에 HeyGen의 `leehg` 아바타로 만든 이형구 원장 단독 강의 장면을 넣었다. 수강생 세 사람은 표지에만 나온다. 기존 표지와 발행일을 유지하고 두 이미지 모두 AI로 재구성했음을 안내했다. 비로그인 모바일과 데스크톱 화면에서 강의 이미지 위치와 대체 텍스트를 확인했다. 블로그 목록, 공유 이미지, RSS, 사이트맵도 확인했다.
+
+## 2026-12-21
+
+### 학교 교과 탐구활동 칼럼
+
+[세특을 위한 교과 탐구활동, 작품 제작부터 탐구보고서까지](https://www.letscoding.kr/blog/school-inquiry-projects)를 이형구 원장 칼럼으로 발행했다. 멘델 유전 게임은 가상 수업 예시로 소개했다. [원고](drafts/school-inquiry-projects.md)와 [썸네일 및 본문 도표](drafts/school-inquiry-projects.assets/)를 보관했다.
+
+비로그인 모바일 화면에서 제목, 부제, 본문, 이미지 두 장과 대체 텍스트를 확인했다. 공유 이미지, 도입 문의, 블로그 목록, RSS와 사이트맵도 확인했다.
+
+### 1인 스타트업 교육 방향
+
+[렛츠코딩의 교육 방향이 ‘1인 스타트업’인 이유](https://www.letscoding.kr/blog/how-we-spend-our-class-time)를 이형구 원장 칼럼으로 발행했다. 원장 편지를 바탕으로 작성했고 [태안: 서해안의 기적](https://lounge.letscoding.kr/works/adam5102/storygame)의 공개 표지를 대표 이미지로 사용했다.
+
+학생이 작품의 방향을 결정하고 사용자의 의견을 듣는 과정을 중심으로 제목과 요약, 본문을 수정했다. 기존 주소, 발행일, 대표 이미지는 유지했다.
+
+### 1인 스타트업 연재 12편 공개
+
+[연재 목록과 제목 기획](one-person-startup-series.md)에 따라 새 글 11편을 초안으로 검증한 뒤 2편부터 차례로 공개했다. 첫 글의 주소와 발행일은 유지했다. 본문에 삽화 3장과 전편 목차를 추가하고 인용구 5곳을 배치했다. 후속 글에는 편별 대표 삽화, 실습 카드와 연재 이동 링크를 넣었다.
+
+공개 사이트에서 12편의 제목, 본문, 공유 제목, 이미지와 대체 텍스트, 인용구, 링크, 목록, RSS와 사이트맵을 확인했다. 중복을 제외한 이미지 23개의 공개 응답과 로컬 원본이 일치했다.
+
+각 글의 원고와 이미지는 `drafts/`에 보관한다. 재등록 시 `landing.blog_posts`에서 기존 행을 대조하고, 원고 머리말의 `cover_image_alt`와 `파일명_alt`를 각각 대표 이미지와 본문 이미지의 대체 텍스트로 매핑한다. 공통 서체 경로는 `drafts/series-type.css`에서 관리한다.
+
 ## 2026-10-21
 
 학원장 대상 소개 글 세 편을 `landing.blog_posts`에 발행했다. 원고는 `drafts/`의 같은 slug 파일로 관리한다.

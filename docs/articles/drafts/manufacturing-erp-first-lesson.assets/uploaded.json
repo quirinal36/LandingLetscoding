@@ -1,0 +1,18 @@
+{
+  "cover.webp": {
+    "sha256": "24a695eb5f10607c7f373e3a634d81baaf9777d8e1b590e6ce2c080c4e4edf75",
+    "url": "https://iehtekdjptleftpxnxng.supabase.co/storage/v1/object/public/image-assets/content/75ef0944-d94d-4603-a089-f763129d13d3/a343cea5-224c-4e41-9b6c-b8bdec164a95.webp"
+  },
+  "cover-photo.webp": {
+    "sha256": "ddbb2e3310bd12ea97b507f60dd33e5dafd9347a05f8b3c08c5e38ab5e64de3e",
+    "url": "https://iehtekdjptleftpxnxng.supabase.co/storage/v1/object/public/image-assets/content/75ef0944-d94d-4603-a089-f763129d13d3/d3e8cbba-d0a4-49a3-90cf-089e332d7b5f.webp"
+  },
+  "lecture.webp": {
+    "sha256": "aead93db58ffb81cc32051ef3dfd95e9eb71229fc3dc741371b60fbe8452a363",
+    "url": "https://iehtekdjptleftpxnxng.supabase.co/storage/v1/object/public/image-assets/content/75ef0944-d94d-4603-a089-f763129d13d3/a6efe28b-ff92-4a41-b09e-573272b67f6f.webp"
+  },
+  "lecture-solo.webp": {
+    "sha256": "75a28e279cc448151a25117437a0da35f37712c10b5dfce4476f4b56a42cbe8a",
+    "url": "https://iehtekdjptleftpxnxng.supabase.co/storage/v1/object/public/image-assets/content/75ef0944-d94d-4603-a089-f763129d13d3/b9e4b00b-f539-455a-9e20-30cf9cd69e1d.webp"
+  }
+}

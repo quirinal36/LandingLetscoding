@@ -1,0 +1,10 @@
+{
+  "fig1.png": {
+    "sha256": "bc305a02fc745f2ffb49643cbf671bac790c2d219ad139a6b72e79010326372d",
+    "url": "https://iehtekdjptleftpxnxng.supabase.co/storage/v1/object/public/image-assets/content/75ef0944-d94d-4603-a089-f763129d13d3/e6b9920b-bbf9-4e9a-9813-b4576cf28468.png"
+  },
+  "cover.webp": {
+    "sha256": "5e8537fc5ad57db2b758de2b4d9b5b1343745ba55798d3fb306e6ae20d874ce7",
+    "url": "https://iehtekdjptleftpxnxng.supabase.co/storage/v1/object/public/image-assets/content/75ef0944-d94d-4603-a089-f763129d13d3/af6f858c-403c-4239-9e42-06a8d46da6dd.webp"
+  }
+}
